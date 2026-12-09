@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OXO Arena — Play Together</title>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:#090b12; --panel:#111521; --panel2:#171d2b;
+  --text:#f4f6ff; --muted:#8992a8; --accent:#8b7cff;
+  --cyan:#45d9e8; --border:#252c3d; --green:#57e3a2;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; color:var(--text);
+  background:radial-gradient(ellipse at 50% -20%,#29214c 0%,transparent 48%),var(--bg);
+  font-family:Inter,Arial,sans-serif;
+}
+button{font:inherit;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+header{
+  height:76px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 7%;border-bottom:1px solid #ffffff10;
+  background:#090b12aa;backdrop-filter:blur(14px);
+}
+.logo{font-weight:900;font-size:22px;letter-spacing:-1px}
+.logo span{color:var(--accent)}
+.status{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+main{width:min(1080px,90%);margin:65px auto}
+.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+h1{font-size:clamp(36px,6vw,62px);letter-spacing:-3px;margin:13px 0}
+h1 span{color:var(--accent)}
+.subtitle{color:var(--muted);line-height:1.7;max-width:540px}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:42px}
+.game-card{
+  position:relative;overflow:hidden;text-align:left;color:var(--text);
+  padding:25px;border-radius:22px;border:1px solid var(--border);
+  background:linear-gradient(145deg,#171d2c,#10141f);
+  min-height:225px;transition:.25s;
+}
+.game-card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 15px 45px #6354c522}
+.game-icon{font-size:43px;margin-bottom:28px}
+.game-card h3{font-size:19px;margin:0 0 8px}
+.game-card p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}
+.arrow{position:absolute;right:22px;bottom:22px;color:var(--accent);font-size:22px}
+.game-screen{display:none}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:25px}
+.back,.secondary{
+  border:1px solid var(--border);background:var(--panel2);color:var(--text);
+  border-radius:12px;padding:11px 16px;font-size:13px;font-weight:600;
+}
+.primary{
+  border:0;background:linear-gradient(110deg,#7868f5,#a18aff);
+  color:white;border-radius:12px;padding:13px 19px;font-weight:800;
+  box-shadow:0 7px 25px #8b7cff33;
+}
+.primary:hover{filter:brightness(1.12)}
+.game-layout{display:grid;grid-template-columns:1fr 270px;gap:20px;align-items:start}
+.board-panel,.side-panel{
+  background:linear-gradient(145deg,#151b29,#10141e);
+  border:1px solid var(--border);border-radius:22px;padding:24px;
+}
+.game-heading{font-size:23px;font-weight:800;margin:0 0 7px}
+.game-desc{color:var(--muted);font-size:12px;margin:0 0 22px}
+.status-box{
+  padding:13px 15px;background:#8b7cff13;border:1px solid #8b7cff35;
+  border-radius:12px;text-align:center;color:#c8c0ff;font-size:13px;font-weight:700;
+  margin-bottom:20px;
+}
+.oxo-board{display:grid;grid-template-columns:repeat(3, minmax(65px,105px));gap:10px;justify-content:center}
+.cell{
+  aspect-ratio:1;border:1px solid #30394e;background:#1b2232;border-radius:15px;
+  color:var(--text);font-size:clamp(35px,7vw,55px);font-weight:900;
+}
+.cell:hover:not(:disabled){background:#252d43;border-color:var(--accent)}
+.cell.x{color:var(--cyan)}.cell.o{color:#b49cff}
+.side-panel h3{font-size:15px;margin:0 0 15px}
+.player{
+  display:flex;align-items:center;gap:10px;padding:13px;
+  border:1px solid var(--border);border-radius:12px;margin-bottom:10px;
+  font-size:12px;
+}
+.avatar{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#8b7cff22;color:#b7aaff;font-weight:900}
+.player small{display:block;color:var(--muted);margin-top:4px}
+.side-panel .primary,.side-panel .secondary{width:100%;margin-top:10px}
+.note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:17px}
+.rps-options{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:30px 0}
+.rps-choice{
+  width:100px;height:100px;border:1px solid var(--border);border-radius:20px;
+  background:#1b2232;font-size:38px;
+}
+.rps-choice:hover{border-color:var(--accent);transform:translateY(-3px)}
+.rps-result{text-align:center;min-height:90px}
+.rps-result .big{font-size:42px;margin:8px}
+.score{display:flex;justify-content:center;gap:40px;margin:18px}
+.score strong{display:block;font-size:25px;text-align:center}
+.score span{font-size:11px;color:var(--muted)}
+.connect-board{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;max-width:490px;margin:auto;background:#222c49;padding:12px;border-radius:15px}
+.c4-cell{aspect-ratio:1;border-radius:50%;background:#0e1320;border:1px solid #3b4662}
+.c4-cell.red{background:#ff687d;box-shadow:inset 0 0 10px #fff4}
+.c4-cell.yellow{background:#ffd36a;box-shadow:inset 0 0 10px #fff4}
+footer{text-align:center;color:#626b80;font-size:11px;padding:30px}
+.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#20283a;border:1px solid #39445d;padding:12px 18px;border-radius:12px;font-size:13px;display:none;z-index:5}
+@media(max-width:760px){
+  main{margin:42px auto}.games{grid-template-columns:1fr}
+  .game-card{min-height:175px}.game-icon{margin-bottom:15px}
+  .game-layout{grid-template-columns:1fr}
+  header{padding:0 5%}
+  .board-panel,.side-panel{padding:18px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">OXO<span>ARENA</span></div>
+  <div class="status"><span class="dot"></span> ONLINE PLAY</div>
+</header>
+
+<main>
+  <section id="home">
+    <div class="eyebrow">YOUR GAME NIGHT STARTS HERE</div>
+    <h1>Play together.<br><span>Anywhere.</span></h1>
+    <p class="subtitle">Choose a game, invite your friend and enjoy a little competition. No accounts. No complicated setup.</p>
+    <div class="games">
+      <button class="game-card" onclick="openGame('oxo')">
+        <div class="game-icon">⭕</div><h3>OXO / Tic Tac Toe</h3>
+        <p>The classic X and O battle. Three in a row wins.</p><div class="arrow">↗</div>
+      </button>
+      <button class="game-card" onclick="openGame('rps')">
+        <div class="game-icon">✊</div><h3>Rock Paper Scissors</h3>
+        <p>Quick rounds. Make your move and beat your friend.</p><div class="arrow">↗</div>
+      </button>
+      <button class="game-card" onclick="openGame('connect')">
+        <div class="game-icon">🔴</div><h3>Connect Four</h3>
+        <p>Drop your discs. Connect four before your opponent.</p><div class="arrow">↗</div>
+      </button>
+    </div>
+  </section>
+
+  <section id="gameScreen" class="game-screen">
+    <div class="topline">
+      <button class="back" onclick="goHome()">← All games</button>
+      <div class="status" id="connectionStatus"><span class="dot"></span> LOCAL MODE</div>
+    </div>
+    <div class="game-layout">
+      <div class="board-panel">
+        <h2 class="game-heading" id="gameTitle">Tic Tac Toe</h2>
+        <p class="game-desc" id="gameDesc">A classic two-player game.</p>
+        <div class="status-box" id="gameStatus">Invite a friend to start playing.</div>
+        <div id="board"></div>
+      </div>
+      <aside class="side-panel">
+        <h3>PLAYERS</h3>
+        <div class="player"><div class="avatar">Y</div><div>You <small id="yourRole">Player 1</small></div></div>
+        <div class="player"><div class="avatar">F</div><div>Friend <small id="friendStatus">Not connected</small></div></div>
+        <button class="primary" id="inviteBtn" onclick="inviteFriend()">＋ Invite Friend</button>
+        <button class="secondary" onclick="resetGame()">↻ Restart Game</button>
+        <p class="note" id="inviteNote">Invite link will be created when you press the button. Your friend can join directly through that link.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer>OXO ARENA · GOOD GAMES, GREAT FRIENDS</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const names = {oxo:"OXO / Tic Tac Toe",rps:"Rock Paper Scissors",connect:"Connect Four"};
+const descriptions = {
+  oxo:"Take turns. Get three in a row to win.",
+  rps:"Choose rock, paper or scissors. Best of many rounds.",
+  connect:"Drop your disc. Connect four to win."
+};
+
+let game="oxo", peer=null, conn=null, role="host", connected=false;
+let state=null, hostReady=false, guestReady=false, peerId=null;
+let incoming=false;
+
+function initialState(type){
+  if(type==="oxo") return {board:Array(9).fill(""),turn:"X",winner:"",draw:false};
+  if(type==="connect") return {board:Array(42).fill(""),turn:"R",winner:"",draw:false};
+  return {choices:{},scores:{R:0,P:0},result:"",round:1};
+}
+function openGame(type){
+  game=type;role="host";connected=false;conn=null;
+  if(peer){peer.destroy();peer=null}
+  state=initialState(game);
+  $("home").style.display="none";$("gameScreen").style.display="block";
+  $("gameTitle").textContent=names[game];$("gameDesc").textContent=descriptions[game];
+  $("inviteBtn").disabled=false;$("inviteBtn").textContent="＋ Invite Friend";
+  $("friendStatus").textContent="Not connected";$("yourRole").textContent="Player 1";
+  $("inviteNote").textContent="Invite link will be created when you press the button.";
+  setConnection("LOCAL MODE");render();
+}
+function goHome(){
+  if(peer)peer.destroy();
+  peer=null;conn=null;connected=false;hostReady=false;
+  $("gameScreen").style.display="none";$("home").style.display="block";
+  history.replaceState({}, "", location.pathname);
+}
+function setConnection(text){
+  $("connectionStatus").innerHTML='<span class="dot"></span> '+text;
+}
+function toast(text){
+  $("toast").textContent=text;$("toast").style.display="block";
+  setTimeout(()=>$("toast").style.display="none",2500);
+}
+function sendState(){
+  if(conn&&conn.open) conn.send({type:"state",game,state});
+}
+function publish(){render();sendState()}
+function render(){
+  if(!state)return;
+  if(game==="oxo") renderOxo();
+  if(game==="rps") renderRps();
+  if(game==="connect") renderConnect();
+}
+function canPlay(player){
+  return connected && !state.winner && !state.draw && state.turn===player;
+}
+function renderOxo(){
+  $("gameStatus").textContent=state.winner ? state.winner+" wins!" : state.draw ? "It's a draw!" :
+    !connected ? "Invite your friend to start playing." :
+    state.turn=== (role==="host"?"X":"O") ? "Your turn!" : "Waiting for opponent...";
+  $("board").innerHTML='<div class="oxo-board">'+state.board.map((v,i)=>
+    `<button class="cell ${v.toLowerCase()}" onclick="playOxo(${i})" ${v||!canPlay(role==="host"?"X":"O")?"disabled":""}>${v}</button>`
+  ).join("")+'</div>';
+}
+function playOxo(i){
+  if(role==="host") applyOxo(i,"X");
+  else if(conn&&conn.open) conn.send({type:"move",game:"oxo",index:i});
+}
+function applyOxo(i,player){
+  if(!connected||state.board[i]||state.turn!==player||state.winner||state.draw)return;
+  state.board[i]=player;
+  const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  if(lines.some(line=>line.every(n=>state.board[n]===player)))state.winner=player;
+  else if(state.board.every(Boolean))state.draw=true;
+  else state.turn=player==="X"?"O":"X";
+  publish();
+}
+function renderRps(){
+  const mine=role==="host"?"R":"P";
+  const choice=state.choices[mine];
+  $("gameStatus").textContent=!connected?"Invite your friend to play.":
+    state.result|| (choice?"Waiting for your friend...":"Choose your move!");
+  $("board").innerHTML=`
+    <div class="rps-result">
+      <div class="big">✊ ✋ ✌️</div>
+      <div style="color:var(--muted);font-size:12px">ROUND ${state.round}</div>
+      <div class="score">
+        <div><strong>${state.scores.R}</strong><span>YOU</span></div>
+        <div><strong>${state.scores.P}</strong><span>FRIEND</span></div>
+      </div>
+    </div>
+    <div class="rps-options">
+      <button class="rps-choice" onclick="playRps('rock')" ${!connected||choice?"disabled":""}>✊</button>
+      <button class="rps-choice" onclick="playRps('paper')" ${!connected||choice?"disabled":""}>✋</button>
+      <button class="rps-choice" onclick="playRps('scissors')" ${!connected||choice?"disabled":""}>✌️</button>
+    </div>
+    ${state.result?'<div style="text-align:center"><button class="primary" onclick="nextRound()">Next round →</button></div>':''}
+  `;
+}
+function playRps(move){
+  if(role==="host") applyRps(move,"R");
+  else if(conn&&conn.open)conn.send({type:"move",game:"rps",move});
+}
+function applyRps(move,player){
+  if(!connected||state.choices[player]||state.result)return;
+  state.choices[player]=move;
+  if(state.choices.R&&state.choices.P){
+    const a=state.choices.R,b=state.choices.P;
+    if(a!==b){
+      const win={rock:"scissors",paper:"rock",scissors:"paper"};
+      if(win[a]===b)state.scores.R++;
+      else state.scores.P++;
+    }
+    state.result=a===b?"It's a draw!":(win[a]===b?"You win this round!":"Friend wins this round!");
+  }
+  publish();
+}
+function nextRound(){
+  if(role!=="host"){toast("Only the host can start the next round.");return}
+  state.choices={};state.result="";state.round++;publish();
+}
+function renderConnect(){
+  $("gameStatus").textContent=state.winner?(state.winner==="R"?"You win!":"Friend wins!") :
+    state.draw?"It's a draw!":!connected?"Invite your friend to play.":
+    state.turn===(role==="host"?"R":"Y")?"Your turn!":"Waiting for opponent...";
+  let html='<div class="connect-board">';
+  for(let c=0;c<7;c++){
+    html+=`<button onclick="playConnect(${c})" style="grid-column:${c+1};height:0;padding:0;border:0;background:transparent"></button>`;
+  }
+  for(let r=0;r<6;r++)for(let c=0;c<7;c++){
+    const v=state.board[r*7+c];
+    html+=`<button class="c4-cell ${v==="R"?"red":v==="Y"?"yellow":""}" onclick="playConnect(${c})" aria-label="Column ${c+1}" ${!canPlay(role==="host"?"R":"Y")?"disabled":""}></button>`;
+  }
+  html+='</div>';
+  $("board").innerHTML=html;
+}
+function playConnect(col){
+  if(role==="host")applyConnect(col,"R");
+  else if(conn&&conn.open)conn.send({type:"move",game:"connect",col});
+}
+function applyConnect(col,player){
+  if(!connected||state.turn!==player||state.winner||state.draw)return;
+  let row=-1;
+  for(let r=5;r>=0;r--)if(!state.board[r*7+col]){row=r;break}
+  if(row<0)return;
+  state.board[row*7+col]=player;
+  const dirs=[[0,1],[1,0],[1,1],[1,-1]];
+  let won=false;
+  for(const [dr,dc] of dirs){
+    let count=1;
+    for(const sign of [-1,1]){
+      let r=row+dr*sign,c=col+dc*sign;
+      while(r>=0&&r<6&&c>=0&&c<7&&state.board[r*7+c]===player){
+        count++;r+=dr*sign;c+=dc*sign;
+      }
+    }
+    if(count>=4)won=true;
+  }
+  if(won)state.winner=player;
+  else if(state.board.every(Boolean))state.draw=true;
+  else state.turn=player==="R"?"Y":"R";
+  publish();
+}
+function resetGame(){
+  if(role!=="host"){toast("Ask the host to restart the game.");return}
+  if(!connected){state=initialState(game);render();return}
+  state=initialState(game);publish();
+}
+async function inviteFriend(){
+  if(role!=="host")return;
+  if(!window.Peer){toast("PeerJS could not load. Check your internet.");return}
+  $("inviteBtn").disabled=true;$("inviteBtn").textContent="Creating link...";
+  if(!peer){
+    peer=new Peer();
+    peer.on("open",id=>{
+      peerId=id;
+      const url=new URL(location.href);
+      url.searchParams.set("join",id);url.searchParams.set("game",game);
+      const link=url.toString();
+      $("inviteNote").textContent="Your invite link is ready. Send it to your friend.";
+      $("inviteBtn").disabled=false;$("inviteBtn").textContent="Copy Invite Link";
+      $("inviteBtn").onclick=()=>copyLink(link);
+      copyLink(link);
+      peer.on("connection",connection=>{
+        if(conn&&conn.open){connection.close();return}
+        conn=connection;
+        conn.on("open",()=>{
+          connected=true;setConnection("FRIEND CONNECTED");
+          $("friendStatus").textContent="Connected";
+          conn.send({type:"state",game,state});
+          render();
+        });
+        conn.on("data",handleHostMessage);
+        conn.on("close",()=>{connected=false;setConnection("FRIEND DISCONNECTED");$("friendStatus").textContent="Disconnected";render()});
+      });
+    });
+    peer.on("error",e=>{toast("Connection error: "+e.type);$("inviteBtn").disabled=false;$("inviteBtn").textContent="＋ Invite Friend"});
+  }else{
+    const url=new URL(location.href);
+    url.searchParams.set("join",peerId);url.searchParams.set("game",game);
+    const link=url.toString();
+    $("inviteBtn").textContent="Copy Invite Link";
+    $("inviteBtn").onclick=()=>copyLink(link);
+    copyLink(link);
+  }
+}
+async function copyLink(link){
+  try{await navigator.clipboard.writeText(link);toast("Invite link copied! Send it to your friend.");}
+  catch{prompt("Copy this invite link:",link);}
+}
+function handleHostMessage(msg){
+  if(!msg||msg.type!=="move"||msg.game!==game)return;
+  if(game==="oxo")applyOxo(msg.index,"O");
+  if(game==="rps")applyRps(msg.move,"P");
+  if(game==="connect")applyConnect(msg.col,"Y");
+}
+function joinRoom(id,type){
+  game=type;role="guest";
+  $("home").style.display="none";$("gameScreen").style.display="block";
+  $("gameTitle").textContent=names[game];$("gameDesc").textContent=descriptions[game];
+  $("yourRole").textContent="Player 2";
+  $("inviteBtn").style.display="none";
+  $("inviteNote").textContent="You joined through your friend's invite link.";
+  setConnection("CONNECTING...");
+  state=initialState(game);render();
+  peer=new Peer();
+  peer.on("open",()=>{
+    conn=peer.connect(id,{reliable:true});
+    conn.on("open",()=>{connected=true;setConnection("CONNECTED");$("friendStatus").textContent="Connected";render()});
+    conn.on("data",msg=>{
+      if(msg.type==="state"&&msg.game===game){state=msg.state;render()}
+    });
+    conn.on("close",()=>{connected=false;setConnection("DISCONNECTED");render()});
+  });
+  peer.on("error",e=>{setConnection("CONNECTION FAILED");$("gameStatus").textContent="Could not connect. Ask your friend to create a new invite link.";toast("Connection failed: "+e.type)});
+}
+(function autoJoin(){
+  const params=new URLSearchParams(location.search);
+  const id=params.get("join"),type=params.get("game");
+  if(id&&names[type])joinRoom(id,type);
+})();
+</script>
+</body>
+</html>
