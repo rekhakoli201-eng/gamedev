@@ -4,409 +4,457 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OXO Arena — Play Together</title>
+<title>OXO Arena</title>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
-:root {
-  --bg:#090b12; --panel:#111521; --panel2:#171d2b;
-  --text:#f4f6ff; --muted:#8992a8; --accent:#8b7cff;
-  --cyan:#45d9e8; --border:#252c3d; --green:#57e3a2;
+:root{
+  --bg:#090b12;--panel:#131827;--panel2:#1a2132;
+  --text:#f5f6ff;--muted:#929bb0;--purple:#907dff;
+  --cyan:#48d9e8;--green:#5be0a1;--border:#2a3246;
+  --cell:112px;
 }
 *{box-sizing:border-box}
 body{
-  margin:0; min-height:100vh; color:var(--text);
-  background:radial-gradient(ellipse at 50% -20%,#29214c 0%,transparent 48%),var(--bg);
+  margin:0;min-height:100vh;color:var(--text);
+  background:radial-gradient(ellipse at 50% -15%,#302653 0%,transparent 48%),var(--bg);
   font-family:Inter,Arial,sans-serif;
 }
 button{font:inherit;cursor:pointer}
-button:disabled{opacity:.4;cursor:not-allowed}
+button:disabled{cursor:not-allowed;opacity:.45}
 header{
-  height:76px;display:flex;align-items:center;justify-content:space-between;
-  padding:0 7%;border-bottom:1px solid #ffffff10;
-  background:#090b12aa;backdrop-filter:blur(14px);
+  height:74px;padding:0 7%;display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid #ffffff12;
+  background:#090b12bb;backdrop-filter:blur(15px);
 }
-.logo{font-weight:900;font-size:22px;letter-spacing:-1px}
-.logo span{color:var(--accent)}
-.status{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.logo{font-size:22px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--purple)}
+.online{font-size:11px;color:var(--muted);display:flex;gap:8px;align-items:center}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
-main{width:min(1080px,90%);margin:65px auto}
-.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
-h1{font-size:clamp(36px,6vw,62px);letter-spacing:-3px;margin:13px 0}
-h1 span{color:var(--accent)}
-.subtitle{color:var(--muted);line-height:1.7;max-width:540px}
-.games{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:42px}
+main{width:min(1050px,91%);margin:58px auto}
+.eyebrow{font-size:11px;color:var(--cyan);letter-spacing:3px;font-weight:800}
+h1{font-size:clamp(38px,6vw,62px);letter-spacing:-3px;margin:14px 0}
+h1 span{color:var(--purple)}
+.sub{color:var(--muted);line-height:1.7;max-width:550px}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
 .game-card{
-  position:relative;overflow:hidden;text-align:left;color:var(--text);
-  padding:25px;border-radius:22px;border:1px solid var(--border);
-  background:linear-gradient(145deg,#171d2c,#10141f);
-  min-height:225px;transition:.25s;
+  min-height:220px;padding:24px;text-align:left;color:var(--text);
+  border:1px solid var(--border);border-radius:22px;
+  background:linear-gradient(145deg,#1a2030,#101521);
+  transition:.2s;position:relative;
 }
-.game-card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 15px 45px #6354c522}
-.game-icon{font-size:43px;margin-bottom:28px}
-.game-card h3{font-size:19px;margin:0 0 8px}
+.game-card:hover{transform:translateY(-5px);border-color:var(--purple);box-shadow:0 15px 40px #8b7cff22}
+.game-icon{font-size:42px;margin-bottom:28px}
+.game-card h3{font-size:18px;margin:0 0 8px}
 .game-card p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}
-.arrow{position:absolute;right:22px;bottom:22px;color:var(--accent);font-size:22px}
-.game-screen{display:none}
-.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:25px}
-.back,.secondary{
-  border:1px solid var(--border);background:var(--panel2);color:var(--text);
-  border-radius:12px;padding:11px 16px;font-size:13px;font-weight:600;
+.arrow{position:absolute;right:22px;bottom:20px;color:var(--purple);font-size:22px}
+#gameScreen{display:none}
+.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:12px}
+.back,.secondary,.size-btn{
+  background:var(--panel2);border:1px solid var(--border);color:var(--text);
+  padding:11px 15px;border-radius:11px;font-size:12px;font-weight:700;
 }
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}
+.panel{
+  border:1px solid var(--border);border-radius:22px;padding:24px;
+  background:linear-gradient(145deg,#171e2d,#101521);
+}
+.heading{font-size:23px;font-weight:800;margin:0 0 7px}
+.desc{font-size:12px;color:var(--muted);margin:0 0 20px}
+.status{
+  padding:14px;border:1px solid #907dff45;background:#907dff13;
+  border-radius:12px;text-align:center;font-size:13px;font-weight:800;
+  color:#d0c9ff;margin-bottom:22px;
+}
+.player{
+  display:flex;align-items:center;gap:10px;padding:12px;
+  border:1px solid var(--border);border-radius:12px;margin-bottom:10px;
+}
+.avatar{
+  width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
+  background:#907dff25;color:#c2b9ff;font-weight:900;
+}
+.player-name{font-size:12px;font-weight:700}
+.player-meta{font-size:10px;color:var(--muted);margin-top:4px}
 .primary{
-  border:0;background:linear-gradient(110deg,#7868f5,#a18aff);
-  color:white;border-radius:12px;padding:13px 19px;font-weight:800;
-  box-shadow:0 7px 25px #8b7cff33;
+  border:0;color:white;background:linear-gradient(110deg,#7968f3,#a18cff);
+  padding:13px 17px;border-radius:12px;font-weight:800;font-size:12px;
+  box-shadow:0 8px 25px #8b7cff30;
 }
 .primary:hover{filter:brightness(1.12)}
-.game-layout{display:grid;grid-template-columns:1fr 270px;gap:20px;align-items:start}
-.board-panel,.side-panel{
-  background:linear-gradient(145deg,#151b29,#10141e);
-  border:1px solid var(--border);border-radius:22px;padding:24px;
+.secondary{width:100%;margin-top:10px}
+.side .primary{width:100%}
+.note{font-size:10px;color:var(--muted);line-height:1.7;margin-top:16px}
+.board-wrap{display:flex;justify-content:center;position:relative}
+.oxo-board{
+  display:grid;grid-template-columns:repeat(3,var(--cell));
+  gap:9px;position:relative;max-width:100%;
 }
-.game-heading{font-size:23px;font-weight:800;margin:0 0 7px}
-.game-desc{color:var(--muted);font-size:12px;margin:0 0 22px}
-.status-box{
-  padding:13px 15px;background:#8b7cff13;border:1px solid #8b7cff35;
-  border-radius:12px;text-align:center;color:#c8c0ff;font-size:13px;font-weight:700;
-  margin-bottom:20px;
-}
-.oxo-board{display:grid;grid-template-columns:repeat(3, minmax(65px,105px));gap:10px;justify-content:center}
 .cell{
-  aspect-ratio:1;border:1px solid #30394e;background:#1b2232;border-radius:15px;
-  color:var(--text);font-size:clamp(35px,7vw,55px);font-weight:900;
+  width:var(--cell);height:var(--cell);max-width:27vw;max-height:27vw;
+  border:1px solid #343e55;border-radius:17px;background:#1b2334;
+  color:white;font-size:clamp(40px,7vw,64px);font-weight:900;
+  display:grid;place-items:center;transition:.16s;position:relative;
 }
-.cell:hover:not(:disabled){background:#252d43;border-color:var(--accent)}
-.cell.x{color:var(--cyan)}.cell.o{color:#b49cff}
-.side-panel h3{font-size:15px;margin:0 0 15px}
-.player{
-  display:flex;align-items:center;gap:10px;padding:13px;
-  border:1px solid var(--border);border-radius:12px;margin-bottom:10px;
-  font-size:12px;
+.cell:hover:not(:disabled){background:#273149;border-color:var(--purple);transform:scale(1.025)}
+.cell.x{color:var(--cyan);text-shadow:0 0 22px #48d9e855}
+.cell.o{color:#b19fff;text-shadow:0 0 22px #a18cff55}
+.cell.winning{background:#21463d;border-color:#5be0a1;animation:winPulse .7s ease-in-out infinite alternate}
+@keyframes winPulse{to{box-shadow:0 0 22px #5be0a155}}
+.win-line{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;
 }
-.avatar{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#8b7cff22;color:#b7aaff;font-weight:900}
-.player small{display:block;color:var(--muted);margin-top:4px}
-.side-panel .primary,.side-panel .secondary{width:100%;margin-top:10px}
-.note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:17px}
-.rps-options{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:30px 0}
-.rps-choice{
-  width:100px;height:100px;border:1px solid var(--border);border-radius:20px;
-  background:#1b2232;font-size:38px;
+.win-line line{stroke:var(--green);stroke-width:5;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400;animation:drawLine .55s ease forwards;filter:drop-shadow(0 0 6px #5be0a1)}
+@keyframes drawLine{to{stroke-dashoffset:0}}
+.size-tools{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:18px}
+.size-label{font-size:11px;color:var(--muted)}
+.size-btn{padding:8px 13px;font-size:15px}
+.rps-options{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin:30px 0}
+.rps-choice{width:92px;height:92px;background:#1b2334;border:1px solid var(--border);border-radius:20px;font-size:37px}
+.rps-choice:hover{border-color:var(--purple);transform:translateY(-3px)}
+.rps-score{display:flex;justify-content:center;gap:50px;margin:20px}
+.rps-score strong{display:block;text-align:center;font-size:25px}
+.rps-score small{color:var(--muted)}
+.connect-board{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;background:#222d49;padding:12px;border-radius:15px;max-width:490px;margin:auto}
+.c4-cell{aspect-ratio:1;border:0;border-radius:50%;background:#0d1321;min-width:0}
+.c4-cell.red{background:#ff7185;box-shadow:inset 0 0 10px #fff5}
+.c4-cell.yellow{background:#ffd36c;box-shadow:inset 0 0 10px #fff5}
+footer{text-align:center;color:#657087;font-size:10px;padding:35px}
+.toast{
+  display:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+  background:#202a3e;border:1px solid #394761;border-radius:12px;
+  padding:13px 18px;font-size:12px;z-index:10;max-width:90%;text-align:center;
 }
-.rps-choice:hover{border-color:var(--accent);transform:translateY(-3px)}
-.rps-result{text-align:center;min-height:90px}
-.rps-result .big{font-size:42px;margin:8px}
-.score{display:flex;justify-content:center;gap:40px;margin:18px}
-.score strong{display:block;font-size:25px;text-align:center}
-.score span{font-size:11px;color:var(--muted)}
-.connect-board{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;max-width:490px;margin:auto;background:#222c49;padding:12px;border-radius:15px}
-.c4-cell{aspect-ratio:1;border-radius:50%;background:#0e1320;border:1px solid #3b4662}
-.c4-cell.red{background:#ff687d;box-shadow:inset 0 0 10px #fff4}
-.c4-cell.yellow{background:#ffd36a;box-shadow:inset 0 0 10px #fff4}
-footer{text-align:center;color:#626b80;font-size:11px;padding:30px}
-.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#20283a;border:1px solid #39445d;padding:12px 18px;border-radius:12px;font-size:13px;display:none;z-index:5}
 @media(max-width:760px){
-  main{margin:42px auto}.games{grid-template-columns:1fr}
-  .game-card{min-height:175px}.game-icon{margin-bottom:15px}
-  .game-layout{grid-template-columns:1fr}
-  header{padding:0 5%}
-  .board-panel,.side-panel{padding:18px}
+  header{padding:0 5%}main{margin:38px auto}
+  .games{grid-template-columns:1fr}
+  .game-card{min-height:165px}.game-icon{margin-bottom:13px}
+  .layout{grid-template-columns:1fr}
+  .panel{padding:17px}
+  :root{--cell:min(27vw,105px)}
 }
 </style>
 </head>
 <body>
 <header>
   <div class="logo">OXO<span>ARENA</span></div>
-  <div class="status"><span class="dot"></span> ONLINE PLAY</div>
+  <div class="online"><span class="dot"></span> ONLINE PLAY</div>
 </header>
 
 <main>
-  <section id="home">
-    <div class="eyebrow">YOUR GAME NIGHT STARTS HERE</div>
-    <h1>Play together.<br><span>Anywhere.</span></h1>
-    <p class="subtitle">Choose a game, invite your friend and enjoy a little competition. No accounts. No complicated setup.</p>
-    <div class="games">
-      <button class="game-card" onclick="openGame('oxo')">
-        <div class="game-icon">⭕</div><h3>OXO / Tic Tac Toe</h3>
-        <p>The classic X and O battle. Three in a row wins.</p><div class="arrow">↗</div>
-      </button>
-      <button class="game-card" onclick="openGame('rps')">
-        <div class="game-icon">✊</div><h3>Rock Paper Scissors</h3>
-        <p>Quick rounds. Make your move and beat your friend.</p><div class="arrow">↗</div>
-      </button>
-      <button class="game-card" onclick="openGame('connect')">
-        <div class="game-icon">🔴</div><h3>Connect Four</h3>
-        <p>Drop your discs. Connect four before your opponent.</p><div class="arrow">↗</div>
-      </button>
-    </div>
-  </section>
+<section id="home">
+  <div class="eyebrow">YOUR GAME NIGHT STARTS HERE</div>
+  <h1>Play together.<br><span>Anywhere.</span></h1>
+  <p class="sub">Choose a game, invite your friend and enjoy a little competition. No accounts. No complicated setup.</p>
+  <div class="games">
+    <button class="game-card" onclick="openGame('oxo')">
+      <div class="game-icon">⭕</div><h3>OXO / Tic Tac Toe</h3>
+      <p>Three in a row. One winner. The classic battle.</p><span class="arrow">↗</span>
+    </button>
+    <button class="game-card" onclick="openGame('rps')">
+      <div class="game-icon">✊</div><h3>Rock Paper Scissors</h3>
+      <p>Quick rounds. Choose your move and beat your friend.</p><span class="arrow">↗</span>
+    </button>
+    <button class="game-card" onclick="openGame('connect')">
+      <div class="game-icon">🔴</div><h3>Connect Four</h3>
+      <p>Drop your discs. Connect four to win.</p><span class="arrow">↗</span>
+    </button>
+  </div>
+</section>
 
-  <section id="gameScreen" class="game-screen">
-    <div class="topline">
-      <button class="back" onclick="goHome()">← All games</button>
-      <div class="status" id="connectionStatus"><span class="dot"></span> LOCAL MODE</div>
+<section id="gameScreen">
+  <div class="topline">
+    <button class="back" onclick="goHome()">← All games</button>
+    <div class="online" id="connectionStatus"><span class="dot"></span> LOCAL MODE</div>
+  </div>
+  <div class="layout">
+    <div class="panel">
+      <h2 class="heading" id="gameTitle"></h2>
+      <p class="desc" id="gameDesc"></p>
+      <div class="status" id="gameStatus">Invite a friend to start.</div>
+      <div id="board"></div>
     </div>
-    <div class="game-layout">
-      <div class="board-panel">
-        <h2 class="game-heading" id="gameTitle">Tic Tac Toe</h2>
-        <p class="game-desc" id="gameDesc">A classic two-player game.</p>
-        <div class="status-box" id="gameStatus">Invite a friend to start playing.</div>
-        <div id="board"></div>
+    <aside class="panel side">
+      <h3 style="font-size:14px;margin:0 0 14px">PLAYERS</h3>
+      <div class="player">
+        <div class="avatar" id="youAvatar">Y</div>
+        <div><div class="player-name" id="youName">You</div><div class="player-meta" id="youRole">Player 1</div></div>
       </div>
-      <aside class="side-panel">
-        <h3>PLAYERS</h3>
-        <div class="player"><div class="avatar">Y</div><div>You <small id="yourRole">Player 1</small></div></div>
-        <div class="player"><div class="avatar">F</div><div>Friend <small id="friendStatus">Not connected</small></div></div>
-        <button class="primary" id="inviteBtn" onclick="inviteFriend()">＋ Invite Friend</button>
-        <button class="secondary" onclick="resetGame()">↻ Restart Game</button>
-        <p class="note" id="inviteNote">Invite link will be created when you press the button. Your friend can join directly through that link.</p>
-      </aside>
-    </div>
-  </section>
+      <div class="player">
+        <div class="avatar" id="friendAvatar">F</div>
+        <div><div class="player-name" id="friendName">Friend</div><div class="player-meta" id="friendStatus">Not connected</div></div>
+      </div>
+      <button class="primary" id="inviteBtn" onclick="inviteFriend()">＋ Invite Friend</button>
+      <button class="secondary" onclick="resetGame()">↻ Restart Game</button>
+      <p class="note" id="inviteNote">Create an invite link and send it to your friend. They will join this game automatically.</p>
+    </aside>
+  </div>
+</section>
 </main>
 <footer>OXO ARENA · GOOD GAMES, GREAT FRIENDS</footer>
 <div class="toast" id="toast"></div>
 
 <script>
-const $ = id => document.getElementById(id);
-const names = {oxo:"OXO / Tic Tac Toe",rps:"Rock Paper Scissors",connect:"Connect Four"};
-const descriptions = {
-  oxo:"Take turns. Get three in a row to win.",
-  rps:"Choose rock, paper or scissors. Best of many rounds.",
-  connect:"Drop your disc. Connect four to win."
-};
+const $=id=>document.getElementById(id);
+const gameNames={oxo:"OXO / Tic Tac Toe",rps:"Rock Paper Scissors",connect:"Connect Four"};
+const gameDesc={oxo:"Get three symbols in a row to win.",rps:"Choose your move. Best of many rounds.",connect:"Connect four discs before your opponent."};
 
-let game="oxo", peer=null, conn=null, role="host", connected=false;
-let state=null, hostReady=false, guestReady=false, peerId=null;
-let incoming=false;
+let game="oxo",role="host",peer=null,conn=null,connected=false;
+let peerId=null,inviteUrl="",myName="Player 1",friendName="Friend",state=null;
+let cellSize=112;
 
 function initialState(type){
-  if(type==="oxo") return {board:Array(9).fill(""),turn:"X",winner:"",draw:false};
-  if(type==="connect") return {board:Array(42).fill(""),turn:"R",winner:"",draw:false};
-  return {choices:{},scores:{R:0,P:0},result:"",round:1};
+  if(type==="oxo")return {board:Array(9).fill(""),turn:"X",winner:"",winLine:[],draw:false,names:{X:myName,O:friendName}};
+  if(type==="rps")return {choices:{},scores:{R:0,P:0},result:"",round:1,names:{R:myName,P:friendName}};
+  return {board:Array(42).fill(""),turn:"R",winner:"",winLine:[],draw:false,names:{R:myName,Y:friendName}};
 }
 function openGame(type){
-  game=type;role="host";connected=false;conn=null;
-  if(peer){peer.destroy();peer=null}
-  state=initialState(game);
+  if(peer)peer.destroy();
+  peer=null;conn=null;connected=false;role="host";game=type;
+  myName=prompt("Enter your player name:","Player 1")||"Player 1";
+  friendName="Friend";state=initialState(game);
   $("home").style.display="none";$("gameScreen").style.display="block";
-  $("gameTitle").textContent=names[game];$("gameDesc").textContent=descriptions[game];
-  $("inviteBtn").disabled=false;$("inviteBtn").textContent="＋ Invite Friend";
-  $("friendStatus").textContent="Not connected";$("yourRole").textContent="Player 1";
-  $("inviteNote").textContent="Invite link will be created when you press the button.";
-  setConnection("LOCAL MODE");render();
+  $("gameTitle").textContent=gameNames[game];$("gameDesc").textContent=gameDesc[game];
+  $("inviteBtn").style.display="block";$("inviteBtn").disabled=false;
+  $("inviteBtn").textContent="＋ Invite Friend";$("inviteBtn").onclick=inviteFriend;
+  $("inviteNote").textContent="Create an invite link and send it to your friend.";
+  setPlayers();setConnection("LOCAL MODE");render();
+}
+function setPlayers(){
+  const mine=role==="host"?myName:friendName;
+  const other=role==="host"?friendName:myName;
+  $("youName").textContent=mine;$("friendName").textContent=other;
+  $("youAvatar").textContent=(mine[0]||"Y").toUpperCase();
+  $("friendAvatar").textContent=(other[0]||"F").toUpperCase();
+  $("youRole").textContent=role==="host"?(game==="oxo"?"Player 1 · X":"Player 1"):(game==="oxo"?"Player 2 · O":"Player 2");
 }
 function goHome(){
   if(peer)peer.destroy();
-  peer=null;conn=null;connected=false;hostReady=false;
+  peer=null;conn=null;connected=false;
   $("gameScreen").style.display="none";$("home").style.display="block";
-  history.replaceState({}, "", location.pathname);
+  $("inviteBtn").onclick=inviteFriend;
+  history.replaceState({},"",location.pathname);
 }
-function setConnection(text){
-  $("connectionStatus").innerHTML='<span class="dot"></span> '+text;
+function setConnection(s){$("connectionStatus").innerHTML='<span class="dot"></span> '+s}
+function toast(s){
+  $("toast").textContent=s;$("toast").style.display="block";
+  setTimeout(()=>$("toast").style.display="none",2600);
 }
-function toast(text){
-  $("toast").textContent=text;$("toast").style.display="block";
-  setTimeout(()=>$("toast").style.display="none",2500);
-}
-function sendState(){
-  if(conn&&conn.open) conn.send({type:"state",game,state});
-}
-function publish(){render();sendState()}
+function publish(){render();if(conn&&conn.open)conn.send({type:"state",game,state})}
 function render(){
-  if(!state)return;
-  if(game==="oxo") renderOxo();
-  if(game==="rps") renderRps();
-  if(game==="connect") renderConnect();
+  if(game==="oxo")renderOxo();
+  if(game==="rps")renderRps();
+  if(game==="connect")renderConnect();
 }
-function canPlay(player){
-  return connected && !state.winner && !state.draw && state.turn===player;
-}
+function currentSymbol(){return game==="oxo"?(role==="host"?"X":"O"):(game==="connect"?(role==="host"?"R":"Y"):(role==="host"?"R":"P"))}
 function renderOxo(){
-  $("gameStatus").textContent=state.winner ? state.winner+" wins!" : state.draw ? "It's a draw!" :
-    !connected ? "Invite your friend to start playing." :
-    state.turn=== (role==="host"?"X":"O") ? "Your turn!" : "Waiting for opponent...";
-  $("board").innerHTML='<div class="oxo-board">'+state.board.map((v,i)=>
-    `<button class="cell ${v.toLowerCase()}" onclick="playOxo(${i})" ${v||!canPlay(role==="host"?"X":"O")?"disabled":""}>${v}</button>`
-  ).join("")+'</div>';
+  const mine=currentSymbol();
+  $("gameStatus").textContent=state.winner?state.names[state.winner]+" Wins!":state.draw?"It's a Draw!":
+    !connected?"Invite your friend to start playing.":state.turn===mine?"Your turn!":"Waiting for "+(role==="host"?friendName:myName)+"...";
+  const line=state.winLine||[];
+  const coords={
+    "0,1,2":[[8,16.7],[92,16.7]],"3,4,5":[[8,50],[92,50]],
+    "6,7,8":[[8,83.3],[92,83.3]],"0,3,6":[[16.7,8],[16.7,92]],
+    "1,4,7":[[50,8],[50,92]],"2,5,8":[[83.3,8],[83.3,92]],
+    "0,4,8":[[8,8],[92,92]],"2,4,6":[[92,8],[8,92]]
+  };
+  const ends=coords[line.join(",")];
+  let html='<div class="board-wrap"><div class="oxo-board">';
+  state.board.forEach((v,i)=>{
+    html+=`<button class="cell ${v.toLowerCase()} ${line.includes(i)?"winning":""}" onclick="playOxo(${i})" ${v||!connected||state.winner||state.draw||state.turn!==mine?"disabled":""}>${v}</button>`;
+  });
+  html+='</div>';
+  if(ends)html+=`<svg class="win-line" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="${ends[0][0]}" y1="${ends[0][1]}" x2="${ends[1][0]}" y2="${ends[1][1]}"/></svg>`;
+  html+='</div>';
+  html+='<div class="size-tools"><span class="size-label">BOX SIZE</span><button class="size-btn" onclick="changeSize(-10)">−</button><button class="size-btn" onclick="changeSize(10)">＋</button></div>';
+  $("board").innerHTML=html;
+  document.documentElement.style.setProperty("--cell",cellSize+"px");
+}
+function changeSize(delta){
+  cellSize=Math.max(76,Math.min(150,cellSize+delta));
+  document.documentElement.style.setProperty("--cell",cellSize+"px");renderOxo();
 }
 function playOxo(i){
-  if(role==="host") applyOxo(i,"X");
-  else if(conn&&conn.open) conn.send({type:"move",game:"oxo",index:i});
+  if(role==="host")applyOxo(i,"X");
+  else if(conn&&conn.open)conn.send({type:"move",game,index:i});
 }
-function applyOxo(i,player){
-  if(!connected||state.board[i]||state.turn!==player||state.winner||state.draw)return;
-  state.board[i]=player;
+function applyOxo(i,p){
+  if(!connected||state.board[i]||state.turn!==p||state.winner||state.draw)return;
+  state.board[i]=p;
   const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-  if(lines.some(line=>line.every(n=>state.board[n]===player)))state.winner=player;
+  const won=lines.find(l=>l.every(n=>state.board[n]===p));
+  if(won){state.winner=p;state.winLine=won}
   else if(state.board.every(Boolean))state.draw=true;
-  else state.turn=player==="X"?"O":"X";
+  else state.turn=p==="X"?"O":"X";
   publish();
 }
 function renderRps(){
-  const mine=role==="host"?"R":"P";
-  const choice=state.choices[mine];
-  $("gameStatus").textContent=!connected?"Invite your friend to play.":
-    state.result|| (choice?"Waiting for your friend...":"Choose your move!");
+  const mine=currentSymbol();
+  $("gameStatus").textContent=state.result||(!connected?"Invite your friend to play.":state.choices[mine]?"Waiting for your friend...":"Choose your move!");
   $("board").innerHTML=`
-    <div class="rps-result">
-      <div class="big">✊ ✋ ✌️</div>
-      <div style="color:var(--muted);font-size:12px">ROUND ${state.round}</div>
-      <div class="score">
-        <div><strong>${state.scores.R}</strong><span>YOU</span></div>
-        <div><strong>${state.scores.P}</strong><span>FRIEND</span></div>
-      </div>
+    <div class="rps-score">
+      <div><strong>${state.scores.R}</strong><small>${state.names.R}</small></div>
+      <div><strong>${state.scores.P}</strong><small>${state.names.P}</small></div>
     </div>
+    <div style="text-align:center;color:var(--muted);font-size:11px">ROUND ${state.round}</div>
     <div class="rps-options">
-      <button class="rps-choice" onclick="playRps('rock')" ${!connected||choice?"disabled":""}>✊</button>
-      <button class="rps-choice" onclick="playRps('paper')" ${!connected||choice?"disabled":""}>✋</button>
-      <button class="rps-choice" onclick="playRps('scissors')" ${!connected||choice?"disabled":""}>✌️</button>
+      <button class="rps-choice" onclick="playRps('rock')" ${!connected||state.choices[mine]?"disabled":""}>✊</button>
+      <button class="rps-choice" onclick="playRps('paper')" ${!connected||state.choices[mine]?"disabled":""}>✋</button>
+      <button class="rps-choice" onclick="playRps('scissors')" ${!connected||state.choices[mine]?"disabled":""}>✌️</button>
     </div>
-    ${state.result?'<div style="text-align:center"><button class="primary" onclick="nextRound()">Next round →</button></div>':''}
-  `;
+    ${state.result?'<div style="text-align:center"><button class="primary" onclick="nextRound()">Next Round →</button></div>':""}`;
 }
 function playRps(move){
-  if(role==="host") applyRps(move,"R");
-  else if(conn&&conn.open)conn.send({type:"move",game:"rps",move});
+  if(role==="host")applyRps(move,"R");
+  else if(conn&&conn.open)conn.send({type:"move",game,move});
 }
-function applyRps(move,player){
-  if(!connected||state.choices[player]||state.result)return;
-  state.choices[player]=move;
+function applyRps(move,p){
+  if(!connected||state.choices[p]||state.result)return;
+  state.choices[p]=move;
   if(state.choices.R&&state.choices.P){
     const a=state.choices.R,b=state.choices.P;
-    if(a!==b){
-      const win={rock:"scissors",paper:"rock",scissors:"paper"};
-      if(win[a]===b)state.scores.R++;
-      else state.scores.P++;
-    }
-    state.result=a===b?"It's a draw!":(win[a]===b?"You win this round!":"Friend wins this round!");
+    const win={rock:"scissors",paper:"rock",scissors:"paper"};
+    if(a!==b){if(win[a]===b)state.scores.R++;else state.scores.P++}
+    state.result=a===b?"It's a Draw!":(win[a]===b?state.names.R+" Wins!":state.names.P+" Wins!");
   }
   publish();
 }
 function nextRound(){
-  if(role!=="host"){toast("Only the host can start the next round.");return}
+  if(role!=="host")return;
   state.choices={};state.result="";state.round++;publish();
 }
 function renderConnect(){
-  $("gameStatus").textContent=state.winner?(state.winner==="R"?"You win!":"Friend wins!") :
-    state.draw?"It's a draw!":!connected?"Invite your friend to play.":
-    state.turn===(role==="host"?"R":"Y")?"Your turn!":"Waiting for opponent...";
+  const mine=currentSymbol();
+  $("gameStatus").textContent=state.winner?state.names[state.winner]+" Wins!":state.draw?"It's a Draw!":
+    !connected?"Invite your friend to play.":state.turn===mine?"Your turn!":"Waiting for opponent...";
   let html='<div class="connect-board">';
-  for(let c=0;c<7;c++){
-    html+=`<button onclick="playConnect(${c})" style="grid-column:${c+1};height:0;padding:0;border:0;background:transparent"></button>`;
-  }
   for(let r=0;r<6;r++)for(let c=0;c<7;c++){
     const v=state.board[r*7+c];
-    html+=`<button class="c4-cell ${v==="R"?"red":v==="Y"?"yellow":""}" onclick="playConnect(${c})" aria-label="Column ${c+1}" ${!canPlay(role==="host"?"R":"Y")?"disabled":""}></button>`;
+    html+=`<button class="c4-cell ${v==="R"?"red":v==="Y"?"yellow":""}" onclick="playConnect(${c})" ${!connected||state.winner||state.draw||state.turn!==mine?"disabled":""}></button>`;
   }
-  html+='</div>';
-  $("board").innerHTML=html;
+  html+='</div>';$("board").innerHTML=html;
 }
-function playConnect(col){
-  if(role==="host")applyConnect(col,"R");
-  else if(conn&&conn.open)conn.send({type:"move",game:"connect",col});
+function playConnect(c){
+  if(role==="host")applyConnect(c,"R");
+  else if(conn&&conn.open)conn.send({type:"move",game,col:c});
 }
-function applyConnect(col,player){
-  if(!connected||state.turn!==player||state.winner||state.draw)return;
-  let row=-1;
-  for(let r=5;r>=0;r--)if(!state.board[r*7+col]){row=r;break}
-  if(row<0)return;
-  state.board[row*7+col]=player;
+function applyConnect(c,p){
+  if(!connected||state.turn!==p||state.winner||state.draw)return;
+  let r=-1;
+  for(let row=5;row>=0;row--)if(!state.board[row*7+c]){r=row;break}
+  if(r<0)return;
+  state.board[r*7+c]=p;
   const dirs=[[0,1],[1,0],[1,1],[1,-1]];
-  let won=false;
+  let win=[];
   for(const [dr,dc] of dirs){
-    let count=1;
+    let cells=[r*7+c];
     for(const sign of [-1,1]){
-      let r=row+dr*sign,c=col+dc*sign;
-      while(r>=0&&r<6&&c>=0&&c<7&&state.board[r*7+c]===player){
-        count++;r+=dr*sign;c+=dc*sign;
+      let rr=r+dr*sign,cc=c+dc*sign;
+      while(rr>=0&&rr<6&&cc>=0&&cc<7&&state.board[rr*7+cc]===p){
+        cells.push(rr*7+cc);rr+=dr*sign;cc+=dc*sign;
       }
     }
-    if(count>=4)won=true;
+    if(cells.length>=4){win=cells;break}
   }
-  if(won)state.winner=player;
+  if(win.length){state.winner=p;state.winLine=win}
   else if(state.board.every(Boolean))state.draw=true;
-  else state.turn=player==="R"?"Y":"R";
+  else state.turn=p==="R"?"Y":"R";
   publish();
 }
 function resetGame(){
-  if(role!=="host"){toast("Ask the host to restart the game.");return}
-  if(!connected){state=initialState(game);render();return}
+  if(role!=="host"){toast("Only the host can restart the game.");return}
   state=initialState(game);publish();
 }
-async function inviteFriend(){
+function inviteFriend(){
   if(role!=="host")return;
   if(!window.Peer){toast("PeerJS could not load. Check your internet.");return}
-  $("inviteBtn").disabled=true;$("inviteBtn").textContent="Creating link...";
-  if(!peer){
-    peer=new Peer();
-    peer.on("open",id=>{
-      peerId=id;
-      const url=new URL(location.href);
-      url.searchParams.set("join",id);url.searchParams.set("game",game);
-      const link=url.toString();
-      $("inviteNote").textContent="Your invite link is ready. Send it to your friend.";
-      $("inviteBtn").disabled=false;$("inviteBtn").textContent="Copy Invite Link";
-      $("inviteBtn").onclick=()=>copyLink(link);
-      copyLink(link);
-      peer.on("connection",connection=>{
-        if(conn&&conn.open){connection.close();return}
-        conn=connection;
-        conn.on("open",()=>{
-          connected=true;setConnection("FRIEND CONNECTED");
-          $("friendStatus").textContent="Connected";
-          conn.send({type:"state",game,state});
-          render();
-        });
-        conn.on("data",handleHostMessage);
-        conn.on("close",()=>{connected=false;setConnection("FRIEND DISCONNECTED");$("friendStatus").textContent="Disconnected";render()});
+  if(peerId&&inviteUrl){copyInvite();return}
+  $("inviteBtn").disabled=true;$("inviteBtn").textContent="Creating invite...";
+  peer=new Peer();
+  peer.on("open",id=>{
+    peerId=id;
+    const url=new URL(location.href);
+    url.searchParams.set("join",id);url.searchParams.set("game",game);
+    inviteUrl=url.toString();
+    $("inviteBtn").disabled=false;$("inviteBtn").textContent="Copy Invite Link";
+    $("inviteBtn").onclick=copyInvite;
+    $("inviteNote").textContent="Invite link ready! Send it to your friend.";
+    peer.on("connection",c=>{
+      if(conn&&conn.open){c.close();return}
+      conn=c;
+      conn.on("open",()=>{
+        connected=true;setConnection("FRIEND CONNECTED");
+        $("friendStatus").textContent="Connected";
+        conn.send({type:"state",game,state});
+        render();
+      });
+      conn.on("data",handleHostMessage);
+      conn.on("close",()=>{
+        connected=false;setConnection("FRIEND DISCONNECTED");
+        $("friendStatus").textContent="Disconnected";render();
       });
     });
-    peer.on("error",e=>{toast("Connection error: "+e.type);$("inviteBtn").disabled=false;$("inviteBtn").textContent="＋ Invite Friend"});
-  }else{
-    const url=new URL(location.href);
-    url.searchParams.set("join",peerId);url.searchParams.set("game",game);
-    const link=url.toString();
-    $("inviteBtn").textContent="Copy Invite Link";
-    $("inviteBtn").onclick=()=>copyLink(link);
-    copyLink(link);
-  }
+    copyInvite();
+  });
+  peer.on("error",e=>{
+    toast("Connection error: "+e.type);
+    $("inviteBtn").disabled=false;$("inviteBtn").textContent="＋ Invite Friend";
+  });
 }
-async function copyLink(link){
-  try{await navigator.clipboard.writeText(link);toast("Invite link copied! Send it to your friend.");}
-  catch{prompt("Copy this invite link:",link);}
+async function copyInvite(){
+  if(!inviteUrl)return;
+  try{await navigator.clipboard.writeText(inviteUrl);toast("Invite link copied! Send it to your friend.");}
+  catch{prompt("Copy your invite link:",inviteUrl)}
 }
 function handleHostMessage(msg){
-  if(!msg||msg.type!=="move"||msg.game!==game)return;
+  if(!msg||msg.game!==game)return;
+  if(msg.type==="setName"){
+    friendName=String(msg.name||"Friend").slice(0,20);
+    state.names[game==="oxo"?"O":game==="connect"?"Y":"P"]=friendName;
+    setPlayers();publish();return;
+  }
+  if(msg.type!=="move")return;
   if(game==="oxo")applyOxo(msg.index,"O");
   if(game==="rps")applyRps(msg.move,"P");
   if(game==="connect")applyConnect(msg.col,"Y");
 }
 function joinRoom(id,type){
-  game=type;role="guest";
+  game=type;role="guest";myName=prompt("Enter your name:","Player 2")||"Player 2";
+  friendName="Player 1";state=initialState(game);
   $("home").style.display="none";$("gameScreen").style.display="block";
-  $("gameTitle").textContent=names[game];$("gameDesc").textContent=descriptions[game];
-  $("yourRole").textContent="Player 2";
-  $("inviteBtn").style.display="none";
-  $("inviteNote").textContent="You joined through your friend's invite link.";
-  setConnection("CONNECTING...");
-  state=initialState(game);render();
+  $("gameTitle").textContent=gameNames[game];$("gameDesc").textContent=gameDesc[game];
+  $("inviteBtn").style.display="none";$("inviteNote").textContent="You joined using your friend's invite link.";
+  $("friendStatus").textContent="Connecting...";
+  setPlayers();setConnection("CONNECTING...");render();
   peer=new Peer();
   peer.on("open",()=>{
     conn=peer.connect(id,{reliable:true});
-    conn.on("open",()=>{connected=true;setConnection("CONNECTED");$("friendStatus").textContent="Connected";render()});
-    conn.on("data",msg=>{
-      if(msg.type==="state"&&msg.game===game){state=msg.state;render()}
+    conn.on("open",()=>{
+      connected=true;setConnection("CONNECTED");
+      $("friendStatus").textContent="Connected";
+      conn.send({type:"setName",game,name:myName});render();
     });
-    conn.on("close",()=>{connected=false;setConnection("DISCONNECTED");render()});
+    conn.on("data",msg=>{
+      if(msg.type==="state"&&msg.game===game){
+        state=msg.state;
+        myName=state.names[game==="oxo"?"O":game==="connect"?"Y":"P"]||myName;
+        friendName=state.names[game==="oxo"?"X":game==="connect"?"R":"R"]||friendName;
+        setPlayers();render();
+      }
+    });
+    conn.on("close",()=>{connected=false;setConnection("DISCONNECTED");$("gameStatus").textContent="Connection lost. Ask your friend for a new invite.";});
   });
-  peer.on("error",e=>{setConnection("CONNECTION FAILED");$("gameStatus").textContent="Could not connect. Ask your friend to create a new invite link.";toast("Connection failed: "+e.type)});
+  peer.on("error",e=>{
+    setConnection("CONNECTION FAILED");
+    $("gameStatus").textContent="Could not connect. Ask your friend to create a new invite link.";
+    toast("Connection failed: "+e.type);
+  });
 }
 (function autoJoin(){
-  const params=new URLSearchParams(location.search);
-  const id=params.get("join"),type=params.get("game");
-  if(id&&names[type])joinRoom(id,type);
+  const p=new URLSearchParams(location.search);
+  const id=p.get("join"),type=p.get("game");
+  if(id&&gameNames[type])joinRoom(id,type);
 })();
 </script>
 </body>
