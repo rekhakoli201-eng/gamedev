@@ -333,6 +333,7 @@ body.theme-arcade #playerOCard.active .symbol{background:#4b2b19;color:#ffad38;b
 
 <script>
 const $ = id => document.getElementById(id);
+const setText = (id, value) => { const el = $(id); if (el) el.textContent = value; };
 const names = {oxo:"OXO / Tic Tac Toe",rps:"Rock Paper Scissors",connect:"Connect Four"};
 const descriptions = {
   oxo:"Take turns. Get three in a row to win.",
@@ -366,7 +367,6 @@ function openGame(type){
   $("gameTitle").textContent=names[game];$("gameDesc").textContent=descriptions[game];
   $("inviteBtn").style.display="block";$("inviteBtn").disabled=false;
   $("inviteBtn").textContent="＋ Invite Friend";$("inviteBtn").onclick=inviteFriend;
-  $("friendStatus").textContent="Not connected";$("yourRole").textContent="Player 1 · X";
   $("inviteNote").textContent="Invite link will be created when you press the button.";
   $("oxoArenaStage").style.display=game==="oxo"?"grid":"none";
   $("boardNonOxo").style.display=game==="oxo"?"none":"block";
@@ -558,11 +558,10 @@ async function inviteFriend(){
         conn=connection;
         conn.on("open",()=>{
           connected=true;setConnection("FRIEND CONNECTED");
-          $("friendStatus").textContent="Connected";
           conn.send({type:"state",game,state});render();
         });
         conn.on("data",handleHostMessage);
-        conn.on("close",()=>{connected=false;setConnection("FRIEND DISCONNECTED");$("friendStatus").textContent="Disconnected";render()});
+        conn.on("close",()=>{connected=false;setConnection("FRIEND DISCONNECTED");render()});
       });
     });
     peer.on("error",e=>{toast("Connection error: "+e.type);$("inviteBtn").disabled=false;$("inviteBtn").textContent="＋ Invite Friend"});
@@ -587,31 +586,88 @@ function handleHostMessage(msg){
   if(msg.type==="restartRequest"&&game==="oxo")resetOxoRound();
 }
 function joinRoom(id,type){
-  game=type;role="guest";
-  $("home").style.display="none";$("gameScreen").style.display="block";
-  $("gameTitle").textContent=names[game];$("gameDesc").textContent=descriptions[game];
+  if(!id || !Object.prototype.hasOwnProperty.call(names,type)){
+    toast("This invite link is invalid or incomplete.");
+    return;
+  }
+  game=type;role="guest";connected=false;
+  // Always show the selected game before attempting the network connection.
+  $("home").style.display="none";
+  $("gameScreen").style.display="block";
+  $("gameTitle").textContent=names[game];
+  $("gameDesc").textContent=descriptions[game];
   $("oxoArenaStage").style.display=game==="oxo"?"grid":"none";
   $("boardNonOxo").style.display=game==="oxo"?"none":"block";
   $("oxoScorePanel").style.display=game==="oxo"?"block":"none";
-  $("yourRole").textContent=game==="oxo"?"Player 2 · O":"Player 2";
-  $("inviteBtn").style.display="none";$("oxoPlayers").style.display=game==="oxo"?"grid":"none";
-  $("oxoScorePanel").style.display=game==="oxo"?"block":"none";
-  $("inviteNote").textContent="You joined through your friend's invite link.";
-  setConnection("CONNECTING...");state=initialState(game);render();
-  peer=new Peer();
-  peer.on("open",()=>{
-    conn=peer.connect(id,{reliable:true});
-    conn.on("open",()=>{connected=true;setConnection("CONNECTED");$("friendStatus").textContent="Connected";render()});
-    conn.on("data",msg=>{if(msg.type==="state"&&msg.game===game){state=msg.state;render()}});
-    conn.on("close",()=>{connected=false;setConnection("DISCONNECTED");$("friendStatus").textContent="Disconnected";render()});
-  });
-  peer.on("error",e=>{setConnection("CONNECTION FAILED");$("gameStatus").textContent="Could not connect. Ask your friend to create a new invite link.";toast("Connection failed: "+e.type)});
+  $("inviteBtn").style.display="none";
+  $("inviteNote").textContent="Joining your friend's game…";
+  setConnection("CONNECTING...");
+  state=initialState(game);render();
+
+  if(!window.Peer){
+    setConnection("CONNECTION UNAVAILABLE");
+    $("gameStatus").textContent="The multiplayer connection library did not load. Refresh this page and try the invite link again.";
+    return;
+  }
+  try{
+    peer=new Peer();
+    peer.on("open",()=>{
+      try{
+        conn=peer.connect(id,{reliable:true});
+        conn.on("open",()=>{
+          connected=true;setConnection("CONNECTED");
+          $("inviteNote").textContent="You are connected. Have fun!";
+          render();
+        });
+        conn.on("data",msg=>{
+          if(msg&&msg.type==="state"&&msg.game===game){state=msg.state;render();}
+        });
+        conn.on("close",()=>{
+          connected=false;setConnection("DISCONNECTED");
+          $("gameStatus").textContent="Connection closed. Ask your friend to create a fresh invite link.";
+          render();
+        });
+        conn.on("error",err=>{
+          connected=false;setConnection("CONNECTION FAILED");
+          $("gameStatus").textContent="Could not connect. Ask your friend to create a new invite link.";
+          toast("Connection error: "+(err&&err.type?err.type:"unknown"));
+        });
+      }catch(err){
+        setConnection("CONNECTION FAILED");
+        $("gameStatus").textContent="Could not start the connection. Please refresh and try again.";
+        console.error("OXO Arena join connection error:",err);
+      }
+    });
+    peer.on("error",err=>{
+      setConnection("CONNECTION FAILED");
+      $("gameStatus").textContent="Could not connect to the host. Ask your friend to create a fresh invite link.";
+      toast("Connection error: "+(err&&err.type?err.type:"unknown"));
+    });
+  }catch(err){
+    setConnection("CONNECTION FAILED");
+    $("gameStatus").textContent="Could not initialize multiplayer. Refresh the page and try again.";
+    console.error("OXO Arena PeerJS initialization error:",err);
+  }
 }
-(function autoJoin(){
-  const params=new URLSearchParams(location.search);
-  const id=params.get("join"),type=params.get("game");
-  if(id&&names[type])joinRoom(id,type);
-})();
+function autoJoin(){
+  const params=new URL(window.location.href).searchParams;
+  const id=params.get("join");
+  const type=(params.get("game")||"").toLowerCase();
+  if(id){
+    if(Object.prototype.hasOwnProperty.call(names,type)) joinRoom(id,type);
+    else {
+      $("home").style.display="none";
+      $("gameScreen").style.display="block";
+      $("gameTitle").textContent="Invalid invite link";
+      $("gameDesc").textContent="This invite link does not specify a supported game.";
+      setConnection("INVALID INVITE");
+      $("gameStatus").textContent="Ask your friend to create a new invite link from OXO Arena.";
+    }
+  }
+}
+// This script is at the end of the page; the DOM is ready. Keep a DOM-ready fallback too.
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",autoJoin,{once:true});
+else autoJoin();
 </script>
 </body>
 </html>
