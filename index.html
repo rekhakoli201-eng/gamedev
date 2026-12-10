@@ -542,34 +542,82 @@ async function inviteFriend(){
   if(role!=="host")return;
   if(!window.Peer){toast("PeerJS could not load. Check your internet.");return}
   $("inviteBtn").disabled=true;$("inviteBtn").textContent="Creating link...";
-  if(!peer){
-    peer=new Peer();
-    peer.on("open",id=>{
-      peerId=id;
-      const url=new URL("https://gamedev-kappa.vercel.app/");
-      url.searchParams.set("join",id);url.searchParams.set("game",game);
-      const link=url.toString();
-      $("inviteNote").textContent="Your invite link is ready. Send it to your friend.";
-      $("inviteBtn").disabled=false;$("inviteBtn").textContent="Copy Invite Link";
-      $("inviteBtn").onclick=()=>copyLink(link);
-      copyLink(link);
-      peer.on("connection",connection=>{
-        if(conn&&conn.open){connection.close();return}
-        conn=connection;
-        conn.on("open",()=>{
-          connected=true;setConnection("FRIEND CONNECTED");
-          conn.send({type:"state",game,state});render();
-        });
-        conn.on("data",handleHostMessage);
-        conn.on("close",()=>{connected=false;setConnection("FRIEND DISCONNECTED");render()});
+
+  const makeInviteLink = id => {
+    const url=new URL("https://gamedev-kappa.vercel.app/");
+    url.searchParams.set("join",id);
+    url.searchParams.set("game",game);
+    return url.toString();
+  };
+
+  if(peer && peer.open && peerId){
+    const link=makeInviteLink(peerId);
+    $("inviteNote").textContent="Invite link is ready. Keep this page open while your friend joins.";
+    $("inviteBtn").disabled=false;
+    $("inviteBtn").textContent="Copy Invite Link";
+    $("inviteBtn").onclick=()=>copyLink(link);
+    copyLink(link);
+    return;
+  }
+
+  try{
+    peer=new Peer(undefined,{debug:1});
+    peer.on("connection",connection=>{
+      // Register the incoming connection as soon as PeerJS reports it.
+      if(conn && conn.open){connection.close();return}
+      conn=connection;
+      conn.on("data",handleHostMessage);
+      conn.on("open",()=>{
+        connected=true;
+        setConnection("FRIEND CONNECTED");
+        $("inviteNote").textContent="Friend connected. You can start playing!";
+        sendState();
+        render();
+      });
+      conn.on("close",()=>{
+        connected=false;
+        setConnection("FRIEND DISCONNECTED");
+        $("inviteNote").textContent="Friend disconnected. Create/copy a fresh invite link to play again.";
+        render();
+      });
+      conn.on("error",err=>{
+        connected=false;
+        setConnection("CONNECTION ERROR");
+        $("gameStatus").textContent="Connection error. Ask your friend to reopen the latest invite link.";
+        console.error("OXO Arena host data connection error:",err);
+        render();
       });
     });
-    peer.on("error",e=>{toast("Connection error: "+e.type);$("inviteBtn").disabled=false;$("inviteBtn").textContent="＋ Invite Friend"});
-  }else{
-    const url=new URL("https://gamedev-kappa.vercel.app/");
-    url.searchParams.set("join",peerId);url.searchParams.set("game",game);
-    const link=url.toString();
-    $("inviteBtn").textContent="Copy Invite Link";$("inviteBtn").onclick=()=>copyLink(link);copyLink(link);
+
+    peer.on("open",id=>{
+      peerId=id;
+      const link=makeInviteLink(id);
+      $("inviteNote").textContent="Invite link is ready. Keep this page open while your friend joins.";
+      $("inviteBtn").disabled=false;
+      $("inviteBtn").textContent="Copy Invite Link";
+      $("inviteBtn").onclick=()=>copyLink(link);
+      copyLink(link);
+    });
+
+    peer.on("error",e=>{
+      console.error("OXO Arena host PeerJS error:",e);
+      setConnection("CONNECTION ERROR");
+      $("gameStatus").textContent="Could not create the multiplayer room ("+(e.type||"network error")+"). Refresh and create a new invite link.";
+      $("inviteBtn").disabled=false;
+      $("inviteBtn").textContent="＋ Invite Friend";
+      toast("Connection error: "+(e.type||"unknown"));
+    });
+
+    peer.on("disconnected",()=>{
+      setConnection("SERVER DISCONNECTED");
+      $("inviteNote").textContent="Multiplayer server disconnected. Refresh and create a new invite link.";
+    });
+  }catch(err){
+    console.error("OXO Arena host initialization error:",err);
+    setConnection("CONNECTION FAILED");
+    $("gameStatus").textContent="Could not start multiplayer. Refresh and try again.";
+    $("inviteBtn").disabled=false;
+    $("inviteBtn").textContent="＋ Invite Friend";
   }
 }
 async function copyLink(link){
@@ -578,6 +626,12 @@ async function copyLink(link){
 }
 function handleHostMessage(msg){
   if(!msg||msg.game!==game)return;
+  // The guest announces itself after its data channel opens. Reply with the
+  // authoritative game state so both screens always begin from the same board.
+  if(msg.type==="hello"){
+    if(conn&&conn.open){connected=true;setConnection("FRIEND CONNECTED");sendState();render();}
+    return;
+  }
   if(msg.type==="move"){
     if(game==="oxo")applyOxo(msg.index,"O");
     if(game==="rps")applyRps(msg.move,"P");
@@ -591,7 +645,6 @@ function joinRoom(id,type){
     return;
   }
   game=type;role="guest";connected=false;
-  // Always show the selected game before attempting the network connection.
   $("home").style.display="none";
   $("gameScreen").style.display="block";
   $("gameTitle").textContent=names[game];
@@ -602,34 +655,54 @@ function joinRoom(id,type){
   $("inviteBtn").style.display="none";
   $("inviteNote").textContent="Joining your friend's game…";
   setConnection("CONNECTING...");
-  state=initialState(game);render();
+  state=initialState(game);
+  render();
 
   if(!window.Peer){
     setConnection("CONNECTION UNAVAILABLE");
-    $("gameStatus").textContent="The multiplayer connection library did not load. Refresh this page and try the invite link again.";
+    $("gameStatus").textContent="PeerJS did not load. Check your internet connection and refresh this invite link.";
     return;
   }
+
   try{
-    peer=new Peer();
+    peer=new Peer(undefined,{debug:1});
     peer.on("open",()=>{
       try{
         conn=peer.connect(id,{reliable:true});
+        if(!conn){
+          setConnection("CONNECTION FAILED");
+          $("gameStatus").textContent="Could not create a connection to the host. Ask for a fresh invite link.";
+          return;
+        }
+        // Listen for state before the connection opens, so the first host
+        // message cannot arrive before the guest is ready to receive it.
+        conn.on("data",msg=>{
+          if(msg&&msg.type==="state"&&msg.game===game){
+            state=msg.state;
+            connected=true;
+            setConnection("CONNECTED");
+            $("inviteNote").textContent="Connected to your friend. Have fun!";
+            render();
+          }
+        });
         conn.on("open",()=>{
-          connected=true;setConnection("CONNECTED");
-          $("inviteNote").textContent="You are connected. Have fun!";
+          connected=true;
+          setConnection("CONNECTED");
+          $("inviteNote").textContent="Connected. Waiting for the host's game state…";
+          conn.send({type:"hello",game});
           render();
         });
-        conn.on("data",msg=>{
-          if(msg&&msg.type==="state"&&msg.game===game){state=msg.state;render();}
-        });
         conn.on("close",()=>{
-          connected=false;setConnection("DISCONNECTED");
+          connected=false;
+          setConnection("DISCONNECTED");
           $("gameStatus").textContent="Connection closed. Ask your friend to create a fresh invite link.";
           render();
         });
         conn.on("error",err=>{
-          connected=false;setConnection("CONNECTION FAILED");
+          connected=false;
+          setConnection("CONNECTION FAILED");
           $("gameStatus").textContent="Could not connect. Ask your friend to create a new invite link.";
+          console.error("OXO Arena guest data connection error:",err);
           toast("Connection error: "+(err&&err.type?err.type:"unknown"));
         });
       }catch(err){
@@ -640,8 +713,13 @@ function joinRoom(id,type){
     });
     peer.on("error",err=>{
       setConnection("CONNECTION FAILED");
-      $("gameStatus").textContent="Could not connect to the host. Ask your friend to create a fresh invite link.";
+      $("gameStatus").textContent="Could not connect to the host ("+(err&&err.type?err.type:"network error")+"). Ask your friend to create a fresh invite link.";
+      console.error("OXO Arena guest PeerJS error:",err);
       toast("Connection error: "+(err&&err.type?err.type:"unknown"));
+    });
+    peer.on("disconnected",()=>{
+      setConnection("SERVER DISCONNECTED");
+      $("gameStatus").textContent="Multiplayer server disconnected. Refresh and reopen the invite link.";
     });
   }catch(err){
     setConnection("CONNECTION FAILED");
