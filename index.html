@@ -546,7 +546,7 @@ async function inviteFriend(){
     peer=new Peer();
     peer.on("open",id=>{
       peerId=id;
-      const url=new URL(location.href);
+      const url=new URL("https://gamedev-kappa.vercel.app/");
       url.searchParams.set("join",id);url.searchParams.set("game",game);
       const link=url.toString();
       $("inviteNote").textContent="Your invite link is ready. Send it to your friend.";
@@ -566,7 +566,7 @@ async function inviteFriend(){
     });
     peer.on("error",e=>{toast("Connection error: "+e.type);$("inviteBtn").disabled=false;$("inviteBtn").textContent="＋ Invite Friend"});
   }else{
-    const url=new URL(location.href);
+    const url=new URL("https://gamedev-kappa.vercel.app/");
     url.searchParams.set("join",peerId);url.searchParams.set("game",game);
     const link=url.toString();
     $("inviteBtn").textContent="Copy Invite Link";$("inviteBtn").onclick=()=>copyLink(link);copyLink(link);
