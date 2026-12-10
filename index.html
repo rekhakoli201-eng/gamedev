@@ -126,8 +126,7 @@ footer{text-align:center;color:#9b8978;font-size:10px;letter-spacing:1.5px;paddi
 }
 @media(max-width:390px){.oxo-player strong{font-size:10px}.oxo-player small{font-size:9px}.oxo-player .turn-tag{font-size:8px}}
 
-/* OXO ARENA THEMES — Dark Esports is the default; toggle switches to Modern Arcade. */
-.header-actions{display:flex;align-items:center;gap:18px}
+/* OXO ARENA THEMES — Dark Esports is the default; toggle switches to Modern Arcade */
 .theme-toggle{display:inline-flex;align-items:center;gap:9px;padding:10px 14px;border-radius:12px;border:1px solid #6650bd;background:linear-gradient(120deg,#211a43,#111b35);color:#d9d2ff;font-size:10px;font-weight:900;letter-spacing:1px;box-shadow:0 0 20px #7654ff25;transition:.2s}
 .theme-toggle:hover{transform:translateY(-2px);box-shadow:0 0 24px #7654ff55}
 .theme-icon{font-size:15px;color:#a98aff}.theme-arrow{font-size:15px;color:#20dfff}
@@ -163,104 +162,78 @@ body.theme-dark .cell.winning{background:#29234c;border-color:#a68aff;box-shadow
 body.theme-dark .winning-line line{stroke:#22e2ff;filter:drop-shadow(0 0 8px #22e2ff)}
 body.theme-dark .oxo-result{background:linear-gradient(135deg,#25204a,#15233b);border-color:#8062e8}
 body.theme-dark .oxo-result h3{color:#f5f3ff}body.theme-dark .oxo-result p{color:#aab6d0}
-body.theme-dark .side-panel h3,body.theme-dark .score-panel h4{color:#a991ff}
-body.theme-dark .player{background:#17233a;border-color:#35496d}body.theme-dark .avatar{background:#27385a;color:#24ddff}
-body.theme-dark .score-panel{background:#111d32;border-color:#35496d}
-body.theme-dark .score-row{color:#a4b0ca}body.theme-dark .score-row strong{color:#f2f4ff}
-body.theme-dark .note{color:#94a2bf}body.theme-dark footer{color:#7383a5}
-body.theme-dark .rps-choice{background:#17243b;border-color:#35496d}body.theme-dark .rps-choice:hover{border-color:#24dfff}
-body.theme-dark .score strong{color:#e9eaff}body.theme-dark .score span{color:#9eacc8}
-body.theme-dark .connect-board{background:#172b50}body.theme-dark .c4-cell{background:#0d1729;border-color:#40547c}
-body.theme-dark .c4-cell.red{background:#ff668c;box-shadow:0 0 12px #ff668c88}body.theme-dark .c4-cell.yellow{background:#22dfff;box-shadow:0 0 12px #22dfff88}
-body.theme-dark .toast{background:#151f36;color:#f4f5ff;border-color:#536a9c}
-/* Modern Arcade: orange + electric blue */
-body.theme-arcade{--bg:#071326;--surface:#0d1d36;--surface-2:#142b49;--surface-3:#203a5b;--ink:#f5f7ff;--muted:#a5b5d0;--line:#294b70;--gold:#ff8a24;--gold-dark:#ffb12e;--brown:#dceaff;--brown-deep:#f7f9ff;--green:#31e7a1;--red:#ff725e;--shadow:0 18px 55px #0009}
-body.theme-arcade{background:radial-gradient(ellipse at 0% 30%,#4b260e66 0%,transparent 36%),radial-gradient(ellipse at 100% 20%,#073e7966 0%,transparent 38%),linear-gradient(135deg,#071326,#0a1b35 58%,#071226);color:var(--ink)}
-body.theme-arcade header{background:#08172ce8;border-bottom:1px solid #ff8a2455}
-body.theme-arcade .logo{color:#f7f8ff}body.theme-arcade .logo span{color:#ff9b31}
+body.theme-dark .side-panel h3,body.theme-dark .score-panel h4{color:#b69cff}
+body.theme-dark .player{background:#17233a;border-color:#34486d;color:#f3f5ff}
+body.theme-dark .avatar{background:#263654;color:#22dfff}
+body.theme-dark .score-panel{background:#17233a;border-color:#34486d}
+body.theme-dark .score-row{color:#9eacc8}body.theme-dark .score-row strong{color:#f3f5ff}
+body.theme-dark .note{border-color:#293b5b;color:#9eacc8}
+body.theme-dark .rps-choice{background:#17233a;border-color:#34486d;color:#f5f6ff}
+body.theme-dark .rps-choice:hover{border-color:#22dfff}
+body.theme-dark .score strong{color:#f5f6ff}body.theme-dark .score span{color:#9eacc8}
+body.theme-dark .connect-board{background:#1d3152}
+body.theme-dark .c4-cell{background:#0e1729;border-color:#405579}
+body.theme-dark .c4-cell.red{background:#ff668c}body.theme-dark .c4-cell.yellow{background:#ffd36a}
+body.theme-dark footer{color:#647391}
+body.theme-dark .toast{background:#18243a;border-color:#3b527b;color:#f5f6ff}
+body.theme-arcade{--bg:#080e18;--surface:#101b2b;--surface-2:#17283d;--surface-3:#21364f;--ink:#f6f8ff;--muted:#a2b2c9;--line:#2b405a;--gold:#ff8a24;--gold-dark:#ffad55;--brown:#b9d8f3;--brown-deep:#f6f8ff;--green:#35e6a0;--red:#ff617e;--shadow:0 18px 55px #000a}
+body.theme-arcade{background:radial-gradient(ellipse at 8% 0%,#3a210f 0%,transparent 36%),radial-gradient(ellipse at 90% 10%,#102f55 0%,transparent 40%),linear-gradient(135deg,#070d17,#0b1726 55%,#08111e);color:var(--ink)}
+body.theme-arcade header{background:#0b1423e8;border-bottom:1px solid #ff8a2440}
+body.theme-arcade .logo{color:#f6f8ff}body.theme-arcade .logo span{color:#ff9b39}
+body.theme-arcade .dot{background:#35e6a0;box-shadow:0 0 12px #35e6a0}
+body.theme-arcade .eyebrow{color:#ffad55}
+body.theme-arcade h1{color:#f6f8ff}body.theme-arcade h1 span{color:#29baff}
+body.theme-arcade .subtitle{color:#a2b2c9}
+body.theme-arcade .game-card{color:#f6f8ff;background:linear-gradient(145deg,#17243a,#101a2b);border-color:#344c68;box-shadow:0 14px 38px #0008}
+body.theme-arcade .game-card:hover{border-color:#ff8a24;box-shadow:0 0 0 1px #ff8a2455,0 18px 45px #000b}
+body.theme-arcade .game-card p{color:#a2b2c9}body.theme-arcade .arrow{color:#29baff}
+body.theme-arcade .back,body.theme-arcade .secondary{background:#142238;color:#e1efff;border-color:#36516e}
+body.theme-arcade .back:hover,body.theme-arcade .secondary:hover{background:#1d3450;border-color:#ff8a24}
+body.theme-arcade .primary{background:linear-gradient(110deg,#ff7a18,#147bd1);color:white;box-shadow:0 8px 24px #ff8a2433}
+body.theme-arcade .board-panel,body.theme-arcade .side-panel{background:linear-gradient(145deg,#142238,#0e192a);border-color:#344c68;box-shadow:0 18px 55px #0009}
+body.theme-arcade .game-heading{color:#f6f8ff}body.theme-arcade .game-desc{color:#a2b2c9}
+body.theme-arcade .status-box{background:#1b2c43;border-color:#3a5572;color:#e1efff}
+body.theme-arcade .status-box.turn-live{background:#10353a;border-color:#168d88;color:#5cebd7}
+body.theme-arcade .status-box.finished{background:#39291c;border-color:#b96827;color:#ffd09c}
+body.theme-arcade .oxo-player{background:linear-gradient(120deg,#1a2a42,#132136);border-color:#38536e}
+body.theme-arcade .oxo-player.active{background:linear-gradient(120deg,#3b291d,#18334b);border-color:#ff8a24;box-shadow:0 0 22px #ff8a2435}
+body.theme-arcade .symbol{background:#20344c;color:#29baff}body.theme-arcade .symbol.o{background:#3b2b22;color:#ffad55}
+body.theme-arcade .oxo-player strong,body.theme-arcade .player strong{color:#f6f8ff}
+body.theme-arcade .oxo-player small,body.theme-arcade .player small{color:#a2b2c9}
+body.theme-arcade .oxo-player .turn-tag{color:#ffad55}
+body.theme-arcade .cell{background:linear-gradient(145deg,#1a2a42,#101d30);border-color:#38536e;color:#f6f8ff;box-shadow:0 5px 18px #0006}
+body.theme-arcade .cell:hover:not(:disabled){background:#243c58;border-color:#29baff;box-shadow:0 0 18px #29baff30}
+body.theme-arcade .cell.x{color:#29baff;text-shadow:0 0 18px #29baff88}body.theme-arcade .cell.o{color:#ff9b39;text-shadow:0 0 18px #ff9b3988}
+body.theme-arcade .cell.winning{background:#3b2c20;border-color:#ff9b39;box-shadow:0 0 20px #ff8a2466}
+body.theme-arcade .winning-line line{stroke:#ff9b39;filter:drop-shadow(0 0 8px #ff9b39)}
+body.theme-arcade .oxo-result{background:linear-gradient(135deg,#382a20,#172b40);border-color:#b86a2d}
+body.theme-arcade .oxo-result h3{color:#f6f8ff}body.theme-arcade .oxo-result p{color:#b7c5d8}
+body.theme-arcade .side-panel h3,body.theme-arcade .score-panel h4{color:#ffad55}
+body.theme-arcade .player{background:#17263c;border-color:#36516e;color:#f6f8ff}
+body.theme-arcade .avatar{background:#263d56;color:#29baff}
+body.theme-arcade .score-panel{background:#17263c;border-color:#36516e}
+body.theme-arcade .score-row{color:#a2b2c9}body.theme-arcade .score-row strong{color:#f6f8ff}
+body.theme-arcade .note{border-color:#2b405a;color:#a2b2c9}
+body.theme-arcade .rps-choice{background:#17263c;border-color:#36516e;color:#f6f8ff}
+body.theme-arcade .rps-choice:hover{border-color:#29baff}
+body.theme-arcade .score strong{color:#f6f8ff}body.theme-arcade .score span{color:#a2b2c9}
+body.theme-arcade .connect-board{background:#1d3551}
+body.theme-arcade .c4-cell{background:#0e192a;border-color:#405d7b}
+body.theme-arcade .c4-cell.red{background:#ff617e}body.theme-arcade .c4-cell.yellow{background:#ffd36a}
+body.theme-arcade footer{color:#647b96}
+body.theme-arcade .toast{background:#18283e;border-color:#3b5879;color:#f6f8ff}
 body.theme-arcade .theme-toggle{background:linear-gradient(110deg,#4b260f,#0a2b51);border-color:#ff8a24;color:#ffe0bb;box-shadow:0 0 20px #ff8a2430}
-body.theme-arcade .theme-icon{color:#ff9b31}body.theme-arcade .theme-arrow{color:#2cbcff}
-body.theme-arcade .dot{background:#31e7a1;box-shadow:0 0 12px #31e7a1}
-body.theme-arcade .eyebrow{color:#ff9b31}body.theme-arcade h1{color:#f7f8ff}body.theme-arcade h1 span{color:#2cbcff}
-body.theme-arcade .subtitle{color:#a5b5d0}
-body.theme-arcade .game-card{color:#f5f7ff;background:linear-gradient(145deg,#142943,#0b1b32);border-color:#345574;box-shadow:0 14px 38px #0008}
-body.theme-arcade .game-card:hover{border-color:#ff8a24;box-shadow:0 0 0 1px #ff8a2466,0 18px 45px #000b}
-body.theme-arcade .game-card p{color:#a5b5d0}body.theme-arcade .arrow{color:#2cbcff}
-body.theme-arcade .back,body.theme-arcade .secondary{background:#122642;color:#e8f1ff;border-color:#345574}
-body.theme-arcade .back:hover,body.theme-arcade .secondary:hover{background:#1c3555;border-color:#ff8a24}
-body.theme-arcade .primary{background:linear-gradient(110deg,#ff7b20,#ffb12e);color:#111b2b;box-shadow:0 8px 24px #ff8a2444}
-body.theme-arcade .board-panel,body.theme-arcade .side-panel{background:linear-gradient(145deg,#132943,#0b1b32);border-color:#345574;box-shadow:0 18px 55px #0009}
-body.theme-arcade .game-heading{color:#f7f9ff}body.theme-arcade .game-desc{color:#a5b5d0}
-body.theme-arcade .status-box{background:#172e4c;border-color:#3b5b7c;color:#e5efff}
-body.theme-arcade .status-box.turn-live{background:#10364a;border-color:#167da0;color:#5bd5ff}
-body.theme-arcade .status-box.finished{background:#492a19;border-color:#d76d25;color:#ffd19c}
-body.theme-arcade .oxo-player{background:linear-gradient(120deg,#172e4a,#10223b);border-color:#365775}
-body.theme-arcade .oxo-player.active{background:linear-gradient(120deg,#4b2b19,#153b5c);border-color:#ff8a24;box-shadow:0 0 22px #ff8a2435}
-body.theme-arcade .symbol{background:#1b3b5e;color:#2cbcff}body.theme-arcade .symbol.o{background:#4b2b19;color:#ff9b31}
-body.theme-arcade .oxo-player strong,body.theme-arcade .player strong{color:#f4f7ff}
-body.theme-arcade .oxo-player small,body.theme-arcade .player small{color:#a5b5d0}
-body.theme-arcade .oxo-player .turn-tag{color:#ffad38}
-body.theme-arcade .cell{background:linear-gradient(145deg,#142e4d,#0b1d35);border-color:#345b80;color:#f5f7ff;box-shadow:0 5px 18px #0006}
-body.theme-arcade .cell:hover:not(:disabled){background:#1d3c60;border-color:#ff8a24;box-shadow:0 0 18px #ff8a2430}
-body.theme-arcade .cell.x{color:#2cbcff;text-shadow:0 0 18px #2cbcff88}body.theme-arcade .cell.o{color:#ff9b31;text-shadow:0 0 18px #ff9b3188}
-body.theme-arcade .cell.winning{background:#4b2b19;border-color:#ff9b31;box-shadow:0 0 20px #ff8a2466}
-body.theme-arcade .winning-line line{stroke:#ff9b31;filter:drop-shadow(0 0 8px #ff9b31)}
-body.theme-arcade .oxo-result{background:linear-gradient(135deg,#4a2b1b,#173452);border-color:#ff8a24}
-body.theme-arcade .oxo-result h3{color:#fff4e6}body.theme-arcade .oxo-result p{color:#c1cce0}
-body.theme-arcade .side-panel h3,body.theme-arcade .score-panel h4{color:#ffad38}
-body.theme-arcade .player{background:#172e4a;border-color:#365775}body.theme-arcade .avatar{background:#4b2b19;color:#ffad38}
-body.theme-arcade .score-panel{background:#10233b;border-color:#365775}
-body.theme-arcade .score-row{color:#a5b5d0}body.theme-arcade .score-row strong{color:#f5f7ff}
-body.theme-arcade .note{color:#9badc8}body.theme-arcade footer{color:#758ba9}
-body.theme-arcade .rps-choice{background:#172e4a;border-color:#365775}body.theme-arcade .rps-choice:hover{border-color:#ff8a24}
-body.theme-arcade .score strong{color:#f5f7ff}body.theme-arcade .score span{color:#a5b5d0}
-body.theme-arcade .connect-board{background:#173a60}body.theme-arcade .c4-cell{background:#0c1d34;border-color:#3b6389}
-body.theme-arcade .c4-cell.red{background:#ff795f;box-shadow:0 0 12px #ff795f88}body.theme-arcade .c4-cell.yellow{background:#2cbcff;box-shadow:0 0 12px #2cbcff88}
-body.theme-arcade .toast{background:#132943;color:#f5f7ff;border-color:#ff8a24}
 @media(max-width:600px){header{height:auto;min-height:70px;padding:12px 5%;gap:10px}.header-actions{gap:9px;flex-wrap:wrap;justify-content:flex-end}.theme-toggle{padding:9px 10px;font-size:9px}.status{font-size:9px}}
-
-
-/* OXO arena layout: player cards flank the centered board. */
-.oxo-arena-stage{display:grid;grid-template-columns:minmax(112px,.72fr) minmax(0,1.8fr) minmax(112px,.72fr);align-items:center;gap:clamp(12px,1.6vw,22px);width:100%;margin:10px auto 0;min-width:0}
-.oxo-players{display:contents}
-.oxo-player{min-height:205px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;padding:18px 10px;border-radius:20px;position:relative}
-.oxo-player .symbol{width:62px;height:62px;border-radius:18px;font-size:35px;margin-bottom:5px}
-.oxo-player strong{font-size:13px;letter-spacing:.8px}
-.oxo-player small{font-size:11px}
-.oxo-player .turn-tag{margin:4px 0 0;font-size:9px;letter-spacing:1px}
-#playerXCard{grid-column:1;grid-row:1}
-#playerOCard{grid-column:3;grid-row:1}
-#board{grid-column:2;grid-row:1;min-width:0}
-.oxo-board-wrap{width:min(100%,360px);min-width:0}
-.oxo-board{gap:10px;min-width:0}
-.cell{border-radius:20px}
-body.theme-dark .oxo-player.active{border-color:#a78bff;background:linear-gradient(155deg,#29204e,#152c4a);box-shadow:0 0 0 1px #a78bff66,0 0 28px #8b6cff66,inset 0 0 24px #8b6cff18;transform:scale(1.035)}
-body.theme-dark #playerXCard.active .symbol{background:#123d50;color:#25e5ff;box-shadow:0 0 22px #20dfff55}
-body.theme-dark #playerOCard.active .symbol{background:#332451;color:#c2a8ff;box-shadow:0 0 22px #a78bff55}
-body.theme-arcade .oxo-player.active{border-color:#ff9b31;background:linear-gradient(155deg,#4a2b19,#153552);box-shadow:0 0 0 1px #ff9b3166,0 0 28px #ff8a2455,inset 0 0 24px #ff8a2418;transform:scale(1.035)}
-body.theme-arcade #playerXCard.active .symbol{background:#123b5d;color:#39c6ff;box-shadow:0 0 22px #2cbcff55}
-body.theme-arcade #playerOCard.active .symbol{background:#4b2b19;color:#ffad38;box-shadow:0 0 22px #ff9b3155}
-@media(max-width:760px){
- .game-layout{grid-template-columns:1fr}
- .oxo-arena-stage{grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
- #playerXCard{grid-column:1;grid-row:1;min-height:125px}
- #playerOCard{grid-column:2;grid-row:1;min-height:125px}
- #board{grid-column:1 / -1;grid-row:2}
- .oxo-player{padding:12px 8px;gap:6px}
- .oxo-player .symbol{width:44px;height:44px;font-size:26px}
- .oxo-board-wrap{width:min(100%,390px)}
-}
-
 </style>
 </head>
 <body class="theme-dark">
 <header>
   <div class="logo">OXO<span>ARENA</span></div>
-  <div class="header-actions">
-    <div class="status"><span class="dot"></span> ONLINE PLAY</div>
+  <div class="header-actions" style="display:flex;align-items:center;gap:16px">
     <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Switch to Modern Arcade theme">
-      <span class="theme-icon">◈</span><span id="themeToggleText">MODERN ARCADE</span><span class="theme-arrow">↗</span>
+      <span class="theme-icon">◐</span><span id="themeLabel">DARK ESPORTS</span><span class="theme-arrow">⇄</span>
     </button>
+    <div class="status"><span class="dot"></span> ONLINE PLAY</div>
   </div>
 </header>
 
@@ -295,32 +268,44 @@ body.theme-arcade #playerOCard.active .symbol{background:#4b2b19;color:#ffad38;b
         <h2 class="game-heading" id="gameTitle">Tic Tac Toe</h2>
         <p class="game-desc" id="gameDesc">A classic two-player game.</p>
         <div class="status-box" id="gameStatus">Invite a friend to start playing.</div>
+
         <div class="oxo-arena-stage" id="oxoArenaStage" style="display:none">
-          <div id="oxoPlayers" class="oxo-players">
-            <div class="oxo-player player-x" id="playerXCard">
+          <div class="oxo-players">
+            <div class="oxo-player" id="playerXCard">
               <div class="symbol">X</div>
-              <strong>PLAYER 1</strong>
-              <small id="playerXSub">Host · X</small>
-              <span class="turn-tag" id="playerXTag"></span>
+              <div><strong>PLAYER 1</strong><small id="playerXName">You · Host</small></div>
+              <span class="turn-tag" id="playerXTag">YOUR TURN</span>
             </div>
-            <div class="oxo-player player-o" id="playerOCard">
+            <div class="oxo-player" id="playerOCard">
               <div class="symbol o">O</div>
-              <strong>PLAYER 2</strong>
-              <small id="playerOSub">Friend · O</small>
-              <span class="turn-tag" id="playerOTag"></span>
+              <div><strong>PLAYER 2</strong><small id="playerOName">Friend · Guest</small></div>
+              <span class="turn-tag" id="playerOTag">WAITING</span>
             </div>
           </div>
-          <div id="board"></div>
+          <div class="oxo-board-wrap">
+            <div class="oxo-board" id="oxoBoard"></div>
+          </div>
+          <div class="oxo-result" id="oxoResult" style="display:none">
+            <h3 id="oxoResultTitle">Round complete</h3>
+            <p id="oxoResultText"></p>
+            <button class="primary" onclick="resetOxoRound()">Play Again</button>
+          </div>
         </div>
-        <div id="boardNonOxo"></div>
+        <div id="boardNonOxo" style="display:none"></div>
       </div>
+
       <aside class="side-panel">
+        <h3>PLAYERS</h3>
+        <div class="player"><div class="avatar">Y</div><div><strong>You</strong><small id="yourRole">Player 1 · X</small></div></div>
+        <div class="player"><div class="avatar">F</div><div><strong>Friend</strong><small id="friendStatus">Not connected</small></div></div>
+
         <div class="score-panel" id="oxoScorePanel" style="display:none">
           <h4>MATCH SCORE</h4>
-          <div class="score-row"><span>Player 1 wins</span><strong id="scoreX">0</strong></div>
-          <div class="score-row"><span>Player 2 wins</span><strong id="scoreO">0</strong></div>
+          <div class="score-row"><span>Player 1 · X</span><strong id="scoreX">0</strong></div>
+          <div class="score-row"><span>Player 2 · O</span><strong id="scoreO">0</strong></div>
           <div class="score-row"><span>Draws</span><strong id="scoreDraw">0</strong></div>
         </div>
+
         <button class="primary" id="inviteBtn" onclick="inviteFriend()">＋ Invite Friend</button>
         <button class="secondary" onclick="resetGame()">↻ Restart Game</button>
         <p class="note" id="inviteNote">Invite link will be created when you press the button. Your friend can join directly through that link.</p>
@@ -333,7 +318,6 @@ body.theme-arcade #playerOCard.active .symbol{background:#4b2b19;color:#ffad38;b
 
 <script>
 const $ = id => document.getElementById(id);
-const setText = (id, value) => { const el = $(id); if (el) el.textContent = value; };
 const names = {oxo:"OXO / Tic Tac Toe",rps:"Rock Paper Scissors",connect:"Connect Four"};
 const descriptions = {
   oxo:"Take turns. Get three in a row to win.",
@@ -342,20 +326,19 @@ const descriptions = {
 };
 
 let game="oxo", peer=null, conn=null, role="host", connected=false;
-let state=null, peerId=null;
-let activeTheme="dark";
-function toggleTheme(){
-  activeTheme=activeTheme==="dark"?"arcade":"dark";
-  document.body.classList.toggle("theme-dark",activeTheme==="dark");
-  document.body.classList.toggle("theme-arcade",activeTheme==="arcade");
-  const next=activeTheme==="dark"?"MODERN ARCADE":"DARK ESPORTS";
-  $("themeToggleText").textContent=next;
-  $("themeToggle").setAttribute("aria-label","Switch to "+(activeTheme==="dark"?"Modern Arcade":"Dark Esports")+" theme");
-}
+let state=null, hostReady=false, guestReady=false, peerId=null;
+let incoming=false;
+let matchScore={X:0,O:0,draw:0};
 
+function toggleTheme(){
+  const arcade=document.body.classList.contains("theme-dark");
+  document.body.classList.toggle("theme-dark",!arcade);
+  document.body.classList.toggle("theme-arcade",arcade);
+  $("themeLabel").textContent=arcade?"MODERN ARCADE":"DARK ESPORTS";
+  $("themeToggle").setAttribute("aria-label",arcade?"Switch to Dark Esports theme":"Switch to Modern Arcade theme");
+}
 function initialState(type){
-  if(type==="oxo") return {board:Array(9).fill(""),turn:"X",winner:"",draw:false,winningLine:null,
-    scores:{X:0,O:0,draws:0},round:1};
+  if(type==="oxo") return {board:Array(9).fill(""),turn:"X",winner:"",draw:false};
   if(type==="connect") return {board:Array(42).fill(""),turn:"R",winner:"",draw:false};
   return {choices:{},scores:{R:0,P:0},result:"",round:1};
 }
@@ -363,142 +346,144 @@ function openGame(type){
   game=type;role="host";connected=false;conn=null;
   if(peer){peer.destroy();peer=null}
   state=initialState(game);
+  matchScore={X:0,O:0,draw:0};
   $("home").style.display="none";$("gameScreen").style.display="block";
   $("gameTitle").textContent=names[game];$("gameDesc").textContent=descriptions[game];
-  $("inviteBtn").style.display="block";$("inviteBtn").disabled=false;
-  $("inviteBtn").textContent="＋ Invite Friend";$("inviteBtn").onclick=inviteFriend;
-  $("inviteNote").textContent="Invite link will be created when you press the button.";
   $("oxoArenaStage").style.display=game==="oxo"?"grid":"none";
   $("boardNonOxo").style.display=game==="oxo"?"none":"block";
   $("oxoScorePanel").style.display=game==="oxo"?"block":"none";
-  setConnection("LOCAL MODE");render();
+  $("inviteBtn").style.display="block";
+  $("inviteBtn").disabled=false;$("inviteBtn").textContent="＋ Invite Friend";
+  $("inviteBtn").onclick=inviteFriend;
+  $("friendStatus").textContent="Not connected";$("yourRole").textContent="Player 1 · X";
+  $("inviteNote").textContent="Invite link will be created when you press the button.";
+  updateScore();setConnection("LOCAL MODE");render();
 }
 function goHome(){
   if(peer)peer.destroy();
-  peer=null;conn=null;connected=false;
+  peer=null;conn=null;connected=false;hostReady=false;guestReady=false;peerId=null;
   $("gameScreen").style.display="none";$("home").style.display="block";
-  history.replaceState({}, "", location.pathname);
 }
-function setConnection(text){$("connectionStatus").innerHTML='<span class="dot"></span> '+text}
-function toast(text){
-  $("toast").textContent=text;$("toast").style.display="block";
-  setTimeout(()=>$("toast").style.display="none",2500);
+function setConnection(label){
+  $("connectionStatus").innerHTML='<span class="dot"></span> '+label;
+  $("friendStatus").textContent=connected?"Connected":"Not connected";
 }
-function sendState(){if(conn&&conn.open)conn.send({type:"state",game,state})}
+function toast(message){
+  const el=$("toast");el.textContent=message;el.style.display="block";
+  clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display="none",2600);
+}
+function updateScore(){
+  $("scoreX").textContent=matchScore.X;
+  $("scoreO").textContent=matchScore.O;
+  $("scoreDraw").textContent=matchScore.draw;
+}
+function sendState(){
+  if(conn&&conn.open)conn.send({type:"state",game,state,matchScore});
+}
 function publish(){render();sendState()}
 function render(){
-  if(!state)return;
   if(game==="oxo")renderOxo();
   if(game==="rps")renderRps();
   if(game==="connect")renderConnect();
 }
-function canPlay(player){return connected&&!state.winner&&!state.draw&&state.turn===player}
-const winLines=[
-  [0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]
-];
-function lineMarkup(line){
-  if(!line)return "";
-  const centers=[53,160,267], a=line[0],b=line[2];
-  const x1=centers[a%3],y1=centers[Math.floor(a/3)];
-  const x2=centers[b%3],y2=centers[Math.floor(b/3)];
-  return `<svg class="winning-line" viewBox="0 0 320 320" preserveAspectRatio="none" aria-hidden="true"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/></svg>`;
+function canPlay(player){
+  return connected&&!state.winner&&!state.draw&&state.turn===player;
 }
 function renderOxo(){
-  const mySymbol=role==="host"?"X":"O";
-  const activeName=state.turn==="X"?"Player 1":"Player 2";
-  const finished=!!(state.winner||state.draw);
-  const status=$("gameStatus");
-  status.className="status-box"+(!finished&&connected?" turn-live":"")+(finished?" finished":"");
-  if(!connected)status.textContent="Invite your friend to start the match.";
-  else if(state.winner)status.textContent=(state.winner==="X"?"Player 1":"Player 2")+" won this round!";
-  else if(state.draw)status.textContent="The board is full — this round is a draw.";
-  else status.textContent=state.turn===mySymbol?"Your turn — make your move.":activeName+"'s turn — waiting for opponent.";
-  $("playerXCard").classList.toggle("active",!finished&&state.turn==="X");
-  $("playerOCard").classList.toggle("active",!finished&&state.turn==="O");
-  $("playerXTag").textContent=!finished&&state.turn==="X"?"YOUR TURN":"";
-  $("playerOTag").textContent=!finished&&state.turn==="O"?"YOUR TURN":"";
-  $("scoreX").textContent=state.scores?.X??0;
-  $("scoreO").textContent=state.scores?.O??0;
-  $("scoreDraw").textContent=state.scores?.draws??0;
-  const winning=state.winningLine||[];
-  $("board").innerHTML=`<div class="oxo-board-wrap">
-    <div class="oxo-board">${state.board.map((v,i)=>
-      `<button class="cell ${v.toLowerCase()} ${winning.includes(i)?"winning":""}" onclick="playOxo(${i})"
-       ${v||!canPlay(mySymbol)?"disabled":""} aria-label="Cell ${i+1} ${v||"empty"}">${v}</button>`
-    ).join("")}</div>${lineMarkup(state.winningLine)}</div>`+
-    (finished?`<div class="oxo-result">
-      <h3>${state.draw?"It's a Draw!":(state.winner==="X"?"Player 1 Wins!":"Player 2 Wins!")}</h3>
-      <p>${state.draw?"Both players are level. Try another round.":"Great match. Ready for a rematch?"} · Round ${state.round||1}</p>
-      <button class="primary" onclick="playAgain()">↻ Play Again</button>
-    </div>`:"");
+  const isX=state.turn==="X";
+  $("playerXCard").classList.toggle("active",isX&&!state.winner&&!state.draw);
+  $("playerOCard").classList.toggle("active",!isX&&!state.winner&&!state.draw);
+  $("playerXTag").textContent=isX&&!state.winner&&!state.draw?"YOUR TURN":"WAITING";
+  $("playerOTag").textContent=!isX&&!state.winner&&!state.draw?"YOUR TURN":"WAITING";
+  $("playerXName").textContent=role==="host"?"You · Host":"Friend · Host";
+  $("playerOName").textContent=role==="guest"?"You · Guest":"Friend · Guest";
+  const localPlayer=role==="host"?"X":"O";
+  $("gameStatus").className="status-box"+(connected&&!state.winner&&!state.draw?" turn-live":"")+(state.winner||state.draw?" finished":"");
+  if(!connected)$("gameStatus").textContent="Invite your friend to start the match.";
+  else if(state.winner)$("gameStatus").textContent=state.winner==="X"?"Player 1 wins!":"Player 2 wins!";
+  else if(state.draw)$("gameStatus").textContent="It's a draw!";
+  else $("gameStatus").textContent=state.turn===localPlayer?"Your turn!":"Waiting for opponent...";
+  let html="";
+  state.board.forEach((v,i)=>{
+    html+=`<button class="cell ${v.toLowerCase()}" onclick="playOxo(${i})" ${!canPlay(localPlayer)||v?"disabled":""}>${v}</button>`;
+  });
+  $("oxoBoard").innerHTML=html;
+  const result=$("oxoResult");
+  result.style.display=state.winner||state.draw?"block":"none";
+  if(state.winner){
+    $("oxoResultTitle").textContent=state.winner==="X"?"Player 1 Wins!":"Player 2 Wins!";
+    $("oxoResultText").textContent=state.winner===(role==="host"?"X":"O")?"Great game! You won this round.":"Good try! Your friend won this round.";
+  }else if(state.draw){
+    $("oxoResultTitle").textContent="It's a Draw!";
+    $("oxoResultText").textContent="Both players played well. Try another round!";
+  }
+  updateScore();
 }
 function playOxo(i){
+  if(!connected||state.winner||state.draw||state.board[i])return;
+  const player=role==="host"?"X":"O";
+  if(state.turn!==player)return;
   if(role==="host")applyOxo(i,"X");
-  else if(conn&&conn.open&&canPlay("O"))conn.send({type:"move",game:"oxo",index:i});
+  else if(conn&&conn.open)conn.send({type:"move",game:"oxo",index:i});
 }
 function applyOxo(i,player){
-  if(!connected||!Number.isInteger(i)||i<0||i>8||state.board[i]||state.turn!==player||state.winner||state.draw)return;
+  if(!connected||state.turn!==player||state.winner||state.draw||state.board[i])return;
   state.board[i]=player;
-  const line=winLines.find(line=>line.every(n=>state.board[n]===player));
-  if(line){state.winner=player;state.winningLine=line;state.scores[player]++}
-  else if(state.board.every(Boolean)){state.draw=true;state.scores.draws++}
-  else state.turn=player==="X"?"O":"X";
+  const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const line=wins.find(a=>a.every(k=>state.board[k]===player));
+  if(line){
+    state.winner=player;
+    matchScore[player]++;
+  }else if(state.board.every(Boolean)){
+    state.draw=true;matchScore.draw++;
+  }else state.turn=player==="X"?"O":"X";
   publish();
 }
-function playAgain(){
-  if(!connected){toast("Invite a friend before starting a match.");return}
-  if(role==="host")resetOxoRound();
-  else if(conn&&conn.open){conn.send({type:"restartRequest",game:"oxo"});$("gameStatus").textContent="Rematch requested — waiting for the host."}
-}
 function resetOxoRound(){
-  const scores=state.scores||{X:0,O:0,draws:0};
-  const next=initialState("oxo");
-  next.scores={...scores};next.round=(state.round||1)+1;
-  state=next;publish();
+  if(role!=="host"){
+    if(conn&&conn.open)conn.send({type:"restartRequest",game:"oxo"});
+    return;
+  }
+  state=initialState("oxo");publish();
 }
 function renderRps(){
-  const mine=role==="host"?"R":"P";
-  const choice=state.choices[mine];
-  $("gameStatus").textContent=!connected?"Invite your friend to play.":
-    state.result||(choice?"Waiting for your friend...":"Choose your move!");
+  const local=role==="host"?"R":"P",other=role==="host"?"P":"R";
+  const mine=state.choices[local],theirs=state.choices[other];
+  let message=!connected?"Invite your friend to play.":
+    !mine?"Choose your move.":
+    !theirs?"Waiting for your friend...":
+    state.result;
+  $("gameStatus").textContent=message;
+  const options=[["Rock","✊"],["Paper","✋"],["Scissors","✌️"]];
   $("boardNonOxo").innerHTML=`
-    <div class="rps-result">
-      <div class="big">✊ ✋ ✌️</div>
-      <div style="color:var(--muted);font-size:12px">ROUND ${state.round}</div>
-      <div class="score">
-        <div><strong>${state.scores.R}</strong><span>YOU</span></div>
-        <div><strong>${state.scores.P}</strong><span>FRIEND</span></div>
-      </div>
-    </div>
-    <div class="rps-options">
-      <button class="rps-choice" onclick="playRps('rock')" ${!connected||choice?"disabled":""}>✊</button>
-      <button class="rps-choice" onclick="playRps('paper')" ${!connected||choice?"disabled":""}>✋</button>
-      <button class="rps-choice" onclick="playRps('scissors')" ${!connected||choice?"disabled":""}>✌️</button>
-    </div>
-    ${state.result?'<div style="text-align:center"><button class="primary" onclick="nextRound()">Next round →</button></div>':''}
-  `;
+    <div class="rps-options">${options.map(([n,e])=>`<button class="rps-choice" onclick="playRps('${n.toLowerCase()}')" ${!connected||mine||state.result?"disabled":""}>${e}</button>`).join("")}</div>
+    <div class="rps-result"><div class="big">${mine?"✓":"?"}　${theirs?"✓":"?"}</div><p>${mine?"Your move submitted.":"Make your move."} ${theirs?"Friend has played.":"Waiting for friend."}</p></div>
+    <div class="score"><div><strong>${state.scores.R}</strong><span>Player 1</span></div><div><strong>${state.scores.P}</strong><span>Player 2</span></div></div>
+    ${state.result?`<div class="oxo-result"><h3>${state.result}</h3><p>Round ${state.round}</p><button class="primary" onclick="nextRps()">Next Round</button></div>`:""}`;
 }
 function playRps(move){
+  if(!connected||state.choices[role==="host"?"R":"P"]||state.result)return;
   if(role==="host")applyRps(move,"R");
   else if(conn&&conn.open)conn.send({type:"move",game:"rps",move});
 }
 function applyRps(move,player){
-  if(!connected||state.choices[player]||state.result)return;
+  if(state.choices[player]||state.result)return;
   state.choices[player]=move;
   if(state.choices.R&&state.choices.P){
     const a=state.choices.R,b=state.choices.P;
-    const win={rock:"scissors",paper:"rock",scissors:"paper"};
-    if(a!==b){if(win[a]===b)state.scores.R++;else state.scores.P++}
-    state.result=a===b?"It's a draw!":(win[a]===b?"You win this round!":"Friend wins this round!");
+    const winner=a===b?null:
+      (a==="rock"&&b==="scissors"||a==="paper"&&b==="rock"||a==="scissors"&&b==="paper")?"R":"P";
+    if(winner)state.scores[winner]++;
+    state.result=winner?(winner==="R"?"Player 1 wins!":"Player 2 wins!"):"It's a draw!";
   }
   publish();
 }
-function nextRound(){
-  if(role!=="host"){toast("Only the host can start the next round.");return}
-  state.choices={};state.result="";state.round++;publish();
+function nextRps(){
+  if(role!=="host")return;
+  state={choices:{},scores:state.scores,result:"",round:state.round+1};publish();
 }
 function renderConnect(){
-  $("gameStatus").textContent=state.winner?(state.winner==="R"?"You win!":"Friend wins!") :
+  $("gameStatus").textContent=state.winner?(state.winner==="R"?"Player 1 wins!":"Player 2 wins!") :
     state.draw?"It's a draw!":!connected?"Invite your friend to play.":
     state.turn===(role==="host"?"R":"Y")?"Your turn!":"Waiting for opponent...";
   let html='<div class="connect-board">';
@@ -563,7 +548,6 @@ async function inviteFriend(){
   try{
     peer=new Peer(undefined,{debug:1});
     peer.on("connection",connection=>{
-      // Register the incoming connection as soon as PeerJS reports it.
       if(conn && conn.open){connection.close();return}
       conn=connection;
       conn.on("data",handleHostMessage);
@@ -626,8 +610,6 @@ async function copyLink(link){
 }
 function handleHostMessage(msg){
   if(!msg||msg.game!==game)return;
-  // The guest announces itself after its data channel opens. Reply with the
-  // authoritative game state so both screens always begin from the same board.
   if(msg.type==="hello"){
     if(conn&&conn.open){connected=true;setConnection("FRIEND CONNECTED");sendState();render();}
     return;
@@ -674,11 +656,10 @@ function joinRoom(id,type){
           $("gameStatus").textContent="Could not create a connection to the host. Ask for a fresh invite link.";
           return;
         }
-        // Listen for state before the connection opens, so the first host
-        // message cannot arrive before the guest is ready to receive it.
         conn.on("data",msg=>{
           if(msg&&msg.type==="state"&&msg.game===game){
             state=msg.state;
+            if(msg.matchScore)matchScore=msg.matchScore;
             connected=true;
             setConnection("CONNECTED");
             $("inviteNote").textContent="Connected to your friend. Have fun!";
@@ -743,7 +724,6 @@ function autoJoin(){
     }
   }
 }
-// This script is at the end of the page; the DOM is ready. Keep a DOM-ready fallback too.
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",autoJoin,{once:true});
 else autoJoin();
 </script>
